@@ -13,17 +13,19 @@ export type IndexItem = {
 }
 
 type Props = {
+  kicker?: string
   title: string
   subtitle: string
   items: IndexItem[]
 }
 
-const { title, subtitle, items } = Astro.props
+const { kicker, title, subtitle, items } = Astro.props
 ---
 
 <Layout>
   <main class="page-index">
     <div class="container">
+    {kicker && <p class="mono" style="color: var(--positive-muted); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 8px;">{kicker}</p>}
     <h1>{title}</h1>
     <p class="subtitle" style="margin-bottom: 40px;">{subtitle}</p>
 

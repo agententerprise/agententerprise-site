@@ -247,6 +247,11 @@ img { max-width: 100%; }
 .page-prose { max-width: 860px; margin-inline: auto; padding: 64px 24px 80px; }
 .page-prose h2 { margin-top: 2.2em; padding-top: 1.2em; border-top: var(--hairline); }
 .page-prose ul, .page-prose ol { line-height: 1.7; max-width: 65ch; }
+.page-prose > p { max-width: 65ch; line-height: 1.7; margin: 0 0 1.2em; }
+.page-prose section p { max-width: 65ch; line-height: 1.7; margin: 0 0 1.2em; }
+.about-work h3 { font-family: var(--font-mono); font-size: 13px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--positive-muted); margin: 1.8em 0 0.5em; }
+.about-work ul { margin: 0; padding-left: 1.2em; }
+.about-work ul li { margin-bottom: 0.35em; }
 .page-prose table { width: 100%; border-collapse: collapse; margin: 1.5em 0; font-size: 14px; }
 .page-prose th, .page-prose td { border: var(--hairline); padding: 10px 12px; text-align: left; }
 .page-prose code { font-family: var(--font-mono); font-size: 0.88em; background: var(--negative-muted); padding: 2px 6px; }

@@ -35,11 +35,11 @@ const liveCount = slms.filter((s) => s.data.status === "LIVE").length
 <Layout>
   <main class="page-index">
     <div class="container">
-      <h1>SLMs</h1>
+      <p class="mono" style="color: var(--positive-muted); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 8px;">02 / SLMs</p>
+      <h1>Fine-tuned small language models</h1>
       <p class="subtitle">
-        Fine-tuned small language models, organized by task family. Each
-        one is tuned for a single job, runs on a 6GB GPU, and stays
-        on-prem.
+        Organized by task family. Each one is tuned for a single job,
+        runs on a 6GB GPU, and stays on-prem.
       </p>
       <p class="mono" style="color: var(--positive-muted); margin-bottom: 40px;">
         {categories.length} task families · {slms.length} models · {liveCount} live · {slms.length - liveCount} planned

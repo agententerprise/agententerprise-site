@@ -4,7 +4,8 @@ import RSS from "@/assets/icons/rss.svg"
 
 export const SITE = {
   title: "AgentEnterprise",
-  description: "A repository of enterprise SLMs, architectures, and proof points",
+  description:
+    "A repository of enterprise SLMs, architectures, and proof points",
   locale: "en-US",
   dir: "ltr",
   defaultPageImage: "/static/opengraph-image.png",
@@ -12,8 +13,8 @@ export const SITE = {
 } as const
 
 export const NAVIGATION = [
-  { href: "/slms", label: "SLMs" },
   { href: "/architectures", label: "Architectures" },
+  { href: "/slms", label: "SLMs" },
   { href: "/proof-points", label: "Proof Points" },
   { href: "/blog", label: "Blog" },
   { href: "/about", label: "About" },

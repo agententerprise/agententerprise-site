@@ -6,7 +6,8 @@ const proofPoints = await getCollection("proofPoints")
 ---
 
 <CollectionIndex
-  title="Proof Points"
+  kicker="03 / Proof Points"
+  title="End-to-end solutions"
   subtitle="End-to-end solutions with demos, results, and code. Evidence that it works."
   items={proofPoints.map((point) => ({
     href: `/proof-points/${point.id}`,

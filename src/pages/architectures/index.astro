@@ -38,10 +38,11 @@ const total = architectures.length
 <Layout>
   <main class="page-index">
     <div class="container">
-      <h1>Architectures</h1>
+      <p class="mono" style="color: var(--positive-muted); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 8px;">01 / Architectures</p>
+      <h1>Agentic architecture patterns</h1>
       <p class="subtitle">
-        A library of working agentic architecture patterns, organized by
-        layer. A pattern combines several layers and states its trade-offs.
+        Organized by layer. A pattern combines several layers and
+        states its trade-offs.
       </p>
       <p class="mono" style="color: var(--positive-muted); margin-bottom: 40px;">
         {categories.length} layers · {total} pattern{total === 1 ? "" : "s"} · {categories.filter((c) => countFor(c.name) === 0).length} layers planned

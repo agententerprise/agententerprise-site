@@ -9,10 +9,11 @@ const posts = await getPosts()
 ---
 
 <Layout>
-  <MetaPage slot="head" title="Blog" />
+  <MetaPage slot="head" title="Notes from the build" />
   <main class="page-index">
     <div class="container">
-    <h1>Blog</h1>
+    <p class="mono" style="color: var(--positive-muted); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 8px;">04 / Blog</p>
+    <h1>Notes from the build</h1>
     <p class="subtitle" style="margin-bottom: 40px;">Notes on building enterprise AI systems that run on-prem.</p>
 
     {posts.length === 0 ? (

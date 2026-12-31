@@ -9,31 +9,53 @@ const author = authors[0];
 <Layout>
   <main class="page-prose">
     <h1>About</h1>
-    
-    <section class="about-author">
-      <h2>{author.data.name}</h2>
-      <div class="author-bio">
-        {author.data.bio}
-      </div>
-      
-      <div class="author-socials">
-        {
-          Object.entries(author.data.socials || {}).map(([platform, url]) => (
-            <a href={url} target="_blank" class="social-link">
-              {platform.charAt(0).toUpperCase() + platform.slice(1)}
-            </a>
-          ))
-        }
-      </div>
+
+    <p>
+      I'm {author.data.name}, a software engineer in Bangalore. I've
+      worked in software for over 20 years. For the last ten, most of
+      that work has been enterprise AI — designing systems, leading
+      delivery, and building the things themselves.
+    </p>
+    <p>
+      Lately I've been exploring open-source AI. I'm interested in
+      open-weight LLMs, and I try to bring my experience — and my
+      learning, my trials, what works and what doesn't — to this
+      website.
+    </p>
+
+    <section class="about-work">
+      <h2>What I work with</h2>
+
+      <h3>Agents and LLM applications</h3>
+      <ul>
+        <li>Stateful, multi-agent workflows — orchestration, memory, and tool calling</li>
+        <li>Retrieval-augmented generation and prompt engineering</li>
+        <li>Guardrails, evaluation, and observability for LLM systems</li>
+      </ul>
+
+      <h3>Models</h3>
+      <ul>
+        <li>Open-weight LLMs and small language models, fine-tuned for one job at a time</li>
+        <li>Cloud models, including OpenAI — used where they fit, alongside open-weight ones</li>
+        <li>Self-hosted inference on standard hardware — llama.cpp, Ollama, vLLM</li>
+        <li>Fine-tuning and quantization: LoRA, QLoRA, Unsloth</li>
+      </ul>
+
+      <h3>Platforms and data</h3>
+      <ul>
+        <li>AWS, GCP, and Azure</li>
+        <li>Vector search and document stores for retrieval</li>
+      </ul>
+
+      <h3>Delivery</h3>
+      <ul>
+        <li>Solution design for enterprise AI programs</li>
+        <li>Taking a use case from first conversation to a working system</li>
+      </ul>
     </section>
-    
-    <section class="about-mission">
-      <h2>AgentEnterprise</h2>
-      <p class="mission-statement">
-        A collection of practical, adaptable architectures, and fine-tuned open-weight SLMs — built for real-world enterprise AI applications that run on-prem.
-      </p>
-      
-      <h3>Why open-source AI</h3>
+
+    <section>
+      <h2>Why open-source AI</h2>
       <p>
         Open models let a team keep its data on its own hardware, control
         its costs, and build skills inside its own team. A closed vendor
@@ -51,6 +73,15 @@ const author = authors[0];
         hardware — so the work is usable, not just published.
       </p>
     </section>
+
+    <div class="author-socials">
+      {
+        Object.entries(author.data.socials || {}).map(([platform, url]) => (
+          <a href={url} target="_blank" class="social-link">
+            {platform.charAt(0).toUpperCase() + platform.slice(1)}
+          </a>
+        ))
+      }
+    </div>
   </main>
 </Layout>
-
