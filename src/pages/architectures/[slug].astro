@@ -1,0 +1,26 @@
+---
+import { getCollection, render, type CollectionEntry } from "astro:content"
+import Layout from "@/layouts/Layout.astro"
+import CollectionDetail from "@/components/CollectionDetail.astro"
+
+export async function getStaticPaths() {
+  const architectures = await getCollection("architectures")
+  return architectures.map((arch) => ({ params: { slug: arch.id }, props: { arch } }))
+}
+
+const { arch }: { arch: CollectionEntry<"architectures"> } = Astro.props
+const { Content } = await render(arch)
+const d = arch.data
+---
+
+<Layout>
+  <CollectionDetail
+    title={d.name}
+    lead={d.problem}
+    sectionHref="/architectures"
+    sectionLabel="Architectures"
+    stack={d.stack}
+  >
+    <Content />
+  </CollectionDetail>
+</Layout>

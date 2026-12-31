@@ -1,0 +1,115 @@
+---
+import MetaPage from "@/components/MetaPage.astro"
+import Layout from "@/layouts/Layout.astro"
+import { getCollection } from "astro:content"
+
+const slms = await getCollection("slms");
+const architectures = await getCollection("architectures");
+const proofPoints = await getCollection("proofPoints");
+const featured = slms.find((s) => s.data.status === "LIVE") ?? slms[0];
+---
+
+<Layout>
+  <MetaPage slot="head" />
+
+  <section class="section">
+    <div class="container">
+      <div class="hero-grid">
+        <div class="hero-left">
+          <div class="badge inverted" style="margin-bottom: 28px;">Practical architectures · Open-weight SLMs</div>
+          <h1>Concentrating intelligence, on your hardware.</h1>
+          <p class="hero-lead">
+            A collection of practical architectures and fine-tuned
+            open-weight SLMs — built for real-world enterprise AI applications
+            that run on-prem.
+          </p>
+          <p style="color: var(--positive-muted); max-width: 48ch;">
+            Open models let a team keep its data on its own hardware, control
+            its costs, and build skills inside its own team. A closed vendor
+            model takes all three away.
+          </p>
+          <div class="btn-wrapper">
+            <a class="btn" href="/slms"><code>Browse SLMs</code><span class="btn-arrow">→</span></a>
+            <a class="btn outline" href="/architectures">Architectures<span class="btn-arrow">→</span></a>
+          </div>
+
+          <div class="hero-stats">
+            <div class="stat"><span class="icon-chip">◉</span><span class="mono"><span class="num">{slms.length}</span> models</span></div>
+            <div class="pipe"></div>
+            <div class="stat"><span class="icon-chip">▦</span><span class="mono"><span class="num">{architectures.length}</span> blueprints</span></div>
+            <div class="pipe"></div>
+            <div class="stat"><span class="icon-chip">✓</span><span class="mono"><span class="num">{proofPoints.length}</span> proof points</span></div>
+          </div>
+        </div>
+
+        <div class="featured-card">
+          <p class="mono">Featured — {featured.data.status}</p>
+          <h3>{featured.data.name}</h3>
+          <p>{featured.data.description}</p>
+          <dl style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 24px 0 28px;">
+            <div><dt class="mono" style="color: var(--positive-muted); text-transform: uppercase; letter-spacing: 0.08em; font-size: 12px;">Accuracy</dt><dd style="margin: 4px 0 0; font-weight: 600;">{featured.data.accuracy}</dd></div>
+            <div><dt class="mono" style="color: var(--positive-muted); text-transform: uppercase; letter-spacing: 0.08em; font-size: 12px;">GPU</dt><dd style="margin: 4px 0 0; font-weight: 600;">{featured.data.gpu}</dd></div>
+          </dl>
+          <div class="btn-wrapper">
+            <a class="btn" href={`/slms/${featured.id}`}>Read the case study<span class="btn-arrow">→</span></a>
+            {featured.data.modelUrl && <a class="btn outline" href={featured.data.modelUrl} target="_blank" rel="noopener">Model weights<span class="btn-arrow">↗</span></a>}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-rows">
+        <a class="section-row" href="/slms">
+          <span class="mono" style="color: var(--positive-muted);">01 / SLMs</span>
+          <div>
+            <h3>Fine-tuned small language models</h3>
+            <p>Browse the repository of fine-tuned SLMs. All running on 6GB GPUs. All on-prem. All open-source.</p>
+          </div>
+          <span class="section-count">{slms.length} models →</span>
+        </a>
+        <a class="section-row" href="/architectures">
+          <span class="mono" style="color: var(--positive-muted);">02 / Architectures</span>
+          <div>
+            <h3>Reference blueprints</h3>
+            <p>Hardened gateways, multi-tenant systems, deterministic guardrails.</p>
+          </div>
+          <span class="section-count">{architectures.length} blueprints →</span>
+        </a>
+        <a class="section-row" href="/proof-points">
+          <span class="mono" style="color: var(--positive-muted);">03 / Proof Points</span>
+          <div>
+            <h3>End-to-end solutions</h3>
+            <p>Demos, results, code. Evidence that it works.</p>
+          </div>
+          <span class="section-count">{proofPoints.length} solutions →</span>
+        </a>
+        <a class="section-row" href="/blog">
+          <span class="mono" style="color: var(--positive-muted);">04 / Blog</span>
+          <div>
+            <h3>Notes from the build</h3>
+            <p>Write-ups on the models, the extraction pipelines, and what broke along the way.</p>
+          </div>
+          <span class="section-count">Read →</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section rose">
+    <div class="container" style="padding: 48px 0;">
+      <p class="mono" style="text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 12px;">Your compute · Your data · Your model</p>
+      <h2 style="max-width: 24ch; margin: 0;">AgentEnterprise shares work that is usable, not just published.</h2>
+      <p style="color: var(--positive-muted); max-width: 60ch;">
+        Custom-trained models, reference architectures, and checks designed
+        to run on enterprise hardware — so the work survives contact with a
+        real deployment.
+      </p>
+      <div class="btn-wrapper">
+        <a class="btn" href="/about">About the work<span class="btn-arrow">→</span></a>
+      </div>
+    </div>
+  </section>
+</Layout>

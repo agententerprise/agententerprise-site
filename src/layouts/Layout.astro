@@ -1,0 +1,64 @@
+---
+import "@/styles/prism.css"
+import MetaHead from "@/components/MetaHead.astro"
+import { SITE, NAVIGATION } from "@/consts"
+
+type Props = { crumbs?: { label: string; href: string }[] }
+// crumbs kept for compatibility with existing pages; the Prism chrome
+// uses a single top nav instead of breadcrumbs in the header.
+const { crumbs: _crumbs } = Astro.props
+---
+
+<html lang={SITE.locale} dir={SITE.dir}>
+  <MetaHead>
+    <slot name="head" />
+  </MetaHead>
+  <body>
+    <header class="prism-header">
+      <div class="container">
+        <nav class="prism-nav" aria-label="Main">
+          <a class="wordmark" href="/">Agent<sup>Enterprise</sup></a>
+          <div class="nav-links">
+            {NAVIGATION.map((item) => (
+              <a class="nav-link" href={item.href}>{item.label}</a>
+            ))}
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <slot />
+
+    <footer class="prism-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <p class="mono" style="color: var(--positive-muted); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 12px;">AgentEnterprise</p>
+            <p style="color: var(--positive-muted); max-width: 42ch;">
+              Practical architectures and fine-tuned open-weight SLMs for
+              real-world enterprise AI — running on your compute, your data,
+              your model.
+            </p>
+          </div>
+          <div>
+            <h4>Browse</h4>
+            <ul>
+              {NAVIGATION.map((item) => (
+                <li><a href={item.href}>{item.label}</a></li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <h4>Elsewhere</h4>
+            <ul>
+              <li><a href="/rss.xml">RSS</a></li>
+              <li><a href="/sitemap-index.xml">Sitemap</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="hatch" style="margin-top: 36px;" aria-hidden="true"></div>
+        <p class="mono" style="margin-top: 16px; color: var(--positive-muted);">© {new Date().getFullYear()} AgentEnterprise — Open models, on-prem.</p>
+      </div>
+    </footer>
+  </body>
+</html>

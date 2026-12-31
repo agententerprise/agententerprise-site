@@ -1,0 +1,19 @@
+---
+import { getCollection } from "astro:content"
+import CollectionIndex from "@/components/CollectionIndex.astro"
+
+const proofPoints = await getCollection("proofPoints")
+---
+
+<CollectionIndex
+  title="Proof Points"
+  subtitle="End-to-end solutions with demos, results, and code. Evidence that it works."
+  items={proofPoints.map((point) => ({
+    href: `/proof-points/${point.id}`,
+    title: point.data.name,
+    description: point.data.description,
+    badge: point.data.status,
+    badgeType: point.data.status === "LIVE" ? "active" as const : "pending" as const,
+    tags: point.data.stack,
+  }))}
+/>

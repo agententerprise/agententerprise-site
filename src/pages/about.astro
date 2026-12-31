@@ -1,0 +1,56 @@
+---
+import Layout from "@/layouts/Layout.astro"
+import { getCollection } from "astro:content"
+
+const authors = await getCollection("authors");
+const author = authors[0];
+---
+
+<Layout>
+  <main class="page-prose">
+    <h1>About</h1>
+    
+    <section class="about-author">
+      <h2>{author.data.name}</h2>
+      <div class="author-bio">
+        {author.data.bio}
+      </div>
+      
+      <div class="author-socials">
+        {
+          Object.entries(author.data.socials || {}).map(([platform, url]) => (
+            <a href={url} target="_blank" class="social-link">
+              {platform.charAt(0).toUpperCase() + platform.slice(1)}
+            </a>
+          ))
+        }
+      </div>
+    </section>
+    
+    <section class="about-mission">
+      <h2>AgentEnterprise</h2>
+      <p class="mission-statement">
+        A collection of practical, adaptable architectures, and fine-tuned open-weight SLMs — built for real-world enterprise AI applications that run on-prem.
+      </p>
+      
+      <h3>Why open-source AI</h3>
+      <p>
+        Open models let a team keep its data on its own hardware, control
+        its costs, and build skills inside its own team. A closed vendor
+        model takes all three away.
+      </p>
+      <p>
+        Open models and frameworks are transparent. A team can train a
+        model on its own data, tune how it behaves for one task, and
+        build an agent that fits its business. That only works on
+        standard hardware, not on a vendor's cloud.
+      </p>
+      <p>
+        AgentEnterprise shares custom-trained models, reference
+        architectures, and checks designed to run on enterprise
+        hardware — so the work is usable, not just published.
+      </p>
+    </section>
+  </main>
+</Layout>
+

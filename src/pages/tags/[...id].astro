@@ -1,0 +1,62 @@
+---
+import Card from "@/components/Card.astro"
+import MetaPage from "@/components/MetaPage.astro"
+import Layout from "@/layouts/Layout.astro"
+import { getTags } from "@/lib/content"
+import { formatDate } from "@/lib/utils"
+import type { CollectionEntry } from "astro:content"
+
+export async function getStaticPaths() {
+  const tags = await getTags()
+  return [...tags].map(([tag, posts]) => ({
+    params: { id: tag },
+    props: { tag, posts },
+  }))
+}
+
+type Props = { tag: string; posts: CollectionEntry<"blog">[] }
+
+const { tag, posts } = Astro.props
+---
+
+<Layout
+  crumbs={[
+    { label: "Tags", href: "/tags" },
+    { label: `#${tag}`, href: `/tags/${tag}` },
+  ]}
+>
+  <MetaPage
+    slot="head"
+    title={`Posts tagged "${tag}"`}
+    description={`A collection of posts tagged with ${tag}.`}
+    noindex
+  />
+  <div class="card-grid">
+    {posts.map((post) => (
+      <Card
+        href={`/blog/${post.id}`}
+        title={post.data.title}
+        description={post.data.description}
+        tags={post.data.tags ?? []}
+      >
+        <time datetime={post.data.date.toISOString()} class="card-date">
+          {formatDate(post.data.date)}
+        </time>
+      </Card>
+    ))}
+  </div>
+</Layout>
+
+<style>
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: var(--space-s);
+  }
+
+  .card-date {
+    font-size: var(--step--1);
+    color: var(--muted-foreground);
+    margin-block-start: var(--space-2xs);
+  }
+</style>

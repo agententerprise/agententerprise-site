@@ -1,0 +1,100 @@
+---
+export type Spec = { label: string; value: string }
+export type Resource = {
+  label: string
+  hint: string
+  url: string
+  kind?: "model" | "code" | "video" | "guide" | "diagram"
+}
+
+type Props = {
+  title: string
+  lead: string
+  status?: string
+  activeStatus?: string
+  sectionHref: string
+  sectionLabel: string
+  specs?: Spec[]
+  stack?: string[]
+  resources?: Resource[]
+}
+
+const { title, lead, status, activeStatus, sectionHref, sectionLabel, specs = [], stack = [], resources = [] } = Astro.props
+
+const icons: Record<string, string> = {
+  model: '<path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.29 7 12 12 20.71 7"/><line x1="12" y1="22" x2="12" y2="12"/>',
+  code: '<path d="M16 18l6-6-6-6"/><path d="M8 6l-6 6 6 6"/>',
+  video: '<polygon points="5 3 19 12 5 21 5 3"/>',
+  guide: '<path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>',
+  diagram: '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><path d="M10 6.5h4v7"/><path d="M14 17.5h-4v-7"/>',
+}
+---
+
+<main class="detail-page">
+  <header class="detail-header">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="/">Home</a>
+      <span aria-hidden="true">/</span>
+      <a href={sectionHref}>{sectionLabel}</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">{title}</span>
+    </nav>
+
+    <div class="detail-title-row">
+      <h1>{title}</h1>
+      {status && (
+        <span class={`status ${status === activeStatus ? "status-active" : "status-pending"}`}>
+          {status}
+        </span>
+      )}
+    </div>
+
+    <p class="detail-lead">{lead}</p>
+
+    {specs.length > 0 && (
+      <dl class="detail-specs-grid">
+        {specs.map((spec) => (
+          <div class="spec-card">
+            <dt>{spec.label}</dt>
+            <dd>{spec.value}</dd>
+          </div>
+        ))}
+      </dl>
+    )}
+
+    {stack.length > 0 && (
+      <div class="detail-stack">
+        {stack.map((tech) => (
+          <span class="stack-pill">{tech}</span>
+        ))}
+      </div>
+    )}
+  </header>
+
+  <article class="detail-content">
+    <slot />
+  </article>
+
+  {resources.length > 0 && (
+    <section class="detail-resources">
+      <h2>Resources</h2>
+      <div class="resource-list">
+        {resources.map((resource) => (
+          <a href={resource.url} target="_blank" rel="noopener" class="resource-link">
+            {resource.kind && icons[resource.kind] && (
+              <span class="resource-icon" aria-hidden="true">
+                <svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" set:html={icons[resource.kind]} />
+              </span>
+            )}
+            <span class="resource-info">
+              <span class="resource-label">{resource.label}</span>
+              <span class="resource-hint">{resource.hint}</span>
+            </span>
+            <span class="resource-arrow" aria-hidden="true">→</span>
+          </a>
+        ))}
+      </div>
+    </section>
+  )}
+</main>
+

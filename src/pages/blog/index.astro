@@ -1,0 +1,67 @@
+---
+import Layout from "@/layouts/Layout.astro"
+import Card from "@/components/Card.astro"
+import MetaPage from "@/components/MetaPage.astro"
+import { getPosts } from "@/lib/content"
+import { formatDate } from "@/lib/utils"
+
+const posts = await getPosts()
+---
+
+<Layout>
+  <MetaPage slot="head" title="Blog" />
+  <main class="page-index">
+    <h1>Blog</h1>
+    <p class="subtitle">Notes on building enterprise AI systems that run on-prem.</p>
+
+    <div class="card-grid">
+      {posts.map((post) => (
+        <Card
+          href={`/blog/${post.id}`}
+          title={post.data.title}
+          description={post.data.description}
+          tags={post.data.tags ?? []}
+        >
+          <time datetime={post.data.date.toISOString()} class="card-date">
+            {formatDate(post.data.date)}
+          </time>
+        </Card>
+      ))}
+    </div>
+  </main>
+</Layout>
+
+<style>
+  .page-index {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: var(--space-m);
+  }
+
+  .page-index h1 {
+    font-size: var(--step-2);
+    font-weight: 700;
+    margin-block-end: var(--space-s);
+    color: var(--foreground);
+    line-height: 1.2;
+  }
+
+  .subtitle {
+    font-size: var(--step-1);
+    color: var(--muted-foreground);
+    margin-block-end: var(--space-l);
+    line-height: 1.6;
+  }
+
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: var(--space-s);
+  }
+
+  .card-date {
+    font-size: var(--step--1);
+    color: var(--muted-foreground);
+    margin-block-start: var(--space-2xs);
+  }
+</style>

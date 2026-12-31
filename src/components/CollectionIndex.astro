@@ -1,0 +1,44 @@
+---
+import Layout from "@/layouts/Layout.astro"
+import Card from "@/components/Card.astro"
+
+export type IndexItem = {
+  href: string
+  title: string
+  description: string
+  badge?: string
+  badgeType?: "active" | "pending"
+  tags?: string[]
+  meta?: { label: string; value: string }[]
+}
+
+type Props = {
+  title: string
+  subtitle: string
+  items: IndexItem[]
+}
+
+const { title, subtitle, items } = Astro.props
+---
+
+<Layout>
+  <main class="page-index">
+    <h1>{title}</h1>
+    <p class="subtitle">{subtitle}</p>
+
+    <div class="card-grid">
+      {items.map((item) => (
+        <Card
+          href={item.href}
+          title={item.title}
+          description={item.description}
+          badge={item.badge}
+          badgeType={item.badgeType ?? "pending"}
+          tags={item.tags ?? []}
+          meta={item.meta ?? []}
+        />
+      ))}
+    </div>
+  </main>
+</Layout>
+

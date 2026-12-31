@@ -1,0 +1,36 @@
+---
+import { getCollection, render, type CollectionEntry } from "astro:content"
+import Layout from "@/layouts/Layout.astro"
+import CollectionDetail from "@/components/CollectionDetail.astro"
+
+export async function getStaticPaths() {
+  const slms = await getCollection("slms")
+  return slms.map((slm) => ({ params: { slug: slm.id }, props: { slm } }))
+}
+
+const { slm }: { slm: CollectionEntry<"slms"> } = Astro.props
+const { Content } = await render(slm)
+const d = slm.data
+---
+
+<Layout>
+  <CollectionDetail
+    title={d.name}
+    lead={d.task}
+    status={d.status}
+    activeStatus="LIVE"
+    sectionHref="/slms"
+    sectionLabel="SLMs"
+    specs={[
+      { label: "Accuracy", value: d.accuracy },
+      { label: "GPU", value: d.gpu },
+      { label: "Industries", value: d.industry.join(", ") },
+    ]}
+    resources={[
+      { label: "Model Weights", hint: "Hugging Face", url: d.modelUrl, kind: "model" },
+      { label: "Source Code", hint: "GitHub", url: d.codeUrl, kind: "code" },
+    ]}
+  >
+    <Content />
+  </CollectionDetail>
+</Layout>

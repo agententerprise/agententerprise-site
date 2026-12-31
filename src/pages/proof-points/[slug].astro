@@ -1,0 +1,33 @@
+---
+import { getCollection, render, type CollectionEntry } from "astro:content"
+import Layout from "@/layouts/Layout.astro"
+import CollectionDetail from "@/components/CollectionDetail.astro"
+
+export async function getStaticPaths() {
+  const points = await getCollection("proofPoints")
+  return points.map((point) => ({ params: { slug: point.id }, props: { point } }))
+}
+
+const { point }: { point: CollectionEntry<"proofPoints"> } = Astro.props
+const { Content } = await render(point)
+const d = point.data
+---
+
+<Layout>
+  <CollectionDetail
+    title={d.name}
+    lead={d.problem}
+    status={d.status}
+    activeStatus="LIVE"
+    sectionHref="/proof-points"
+    sectionLabel="Proof Points"
+    stack={d.stack}
+    resources={[
+      ...(d.videoUrl ? [{ label: "Demo Video", hint: "Watch the demo", url: d.videoUrl, kind: "video" as const }] : []),
+      { label: "Source Code", hint: "GitHub", url: d.codeUrl, kind: "code" },
+      ...(d.guideUrl ? [{ label: "Guide", hint: "Read the guide", url: d.guideUrl, kind: "guide" as const }] : []),
+    ]}
+  >
+    <Content />
+  </CollectionDetail>
+</Layout>

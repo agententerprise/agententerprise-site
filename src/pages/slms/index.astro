@@ -1,0 +1,23 @@
+---
+import { getCollection } from "astro:content"
+import CollectionIndex from "@/components/CollectionIndex.astro"
+
+const slms = await getCollection("slms")
+---
+
+<CollectionIndex
+  title="SLMs"
+  subtitle="Fine-tuned small language models for enterprise use cases. All running on 6GB GPUs. All on-prem. All open-source."
+  items={slms.map((slm) => ({
+    href: `/slms/${slm.id}`,
+    title: slm.data.name,
+    description: slm.data.task,
+    badge: slm.data.status,
+    badgeType: slm.data.status === "LIVE" ? "active" as const : "pending" as const,
+    meta: [
+      { label: "Accuracy", value: slm.data.accuracy },
+      { label: "GPU", value: slm.data.gpu },
+    ],
+    tags: slm.data.industry,
+  }))}
+/>

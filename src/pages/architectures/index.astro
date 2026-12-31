@@ -1,0 +1,17 @@
+---
+import { getCollection } from "astro:content"
+import CollectionIndex from "@/components/CollectionIndex.astro"
+
+const architectures = await getCollection("architectures")
+---
+
+<CollectionIndex
+  title="Architectures"
+  subtitle="Reference blueprints for enterprise AI systems. Hardened gateways, multi-tenant systems, deterministic guardrails."
+  items={architectures.map((arch) => ({
+    href: `/architectures/${arch.id}`,
+    title: arch.data.name,
+    description: arch.data.description,
+    tags: arch.data.stack,
+  }))}
+/>

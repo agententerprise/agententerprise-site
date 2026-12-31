@@ -1,0 +1,56 @@
+---
+import SocialIcons from "@/components/SocialIcons.astro"
+import { SITE, SOCIALS } from "@/consts"
+---
+
+<footer>
+  <p class="disclaimer">
+    <strong>Disclaimer:</strong> All content, code, and model weights on AgentEnterprise are shared strictly for educational and research purposes. Views and implementations are personal and do not represent any employer.
+  </p>
+  <div class="footer-bottom">
+    <p>
+      &copy; {new Date().getFullYear()}
+      {SITE.title}
+    </p>
+    <SocialIcons links={SOCIALS} />
+  </div>
+</footer>
+
+<style>
+  footer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-block: var(--space-xs) var(--page-offset-bottom);
+    gap: var(--space-s);
+
+    @media (width >= 40rem) {
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    p {
+      font-size: var(--step--1);
+      color: var(--muted-foreground);
+    }
+
+    .disclaimer {
+      text-align: left;
+      max-width: 60ch;
+      line-height: 1.5;
+    }
+
+    .footer-bottom {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-2xs);
+
+      @media (width >= 40rem) {
+        flex-direction: row;
+        justify-content: space-between;
+        width: 100%;
+      }
+    }
+  }
+</style>
