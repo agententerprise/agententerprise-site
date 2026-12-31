@@ -68,9 +68,8 @@ img { max-width: 100%; }
 .nav-link:hover { border-bottom-color: var(--positive); }
 @media (max-width: 767px) {
   .prism-nav { flex-wrap: wrap; padding: 14px 0 12px; }
-  .nav-links { order: 2; width: 100%; gap: 20px; overflow-x: auto; scrollbar-width: none; }
-  .nav-links::-webkit-scrollbar { display: none; }
-  .nav-link { white-space: nowrap; }
+  .nav-links { order: 2; width: 100%; flex-wrap: wrap; gap: 10px 18px; }
+  .nav-link { font-size: 12px; white-space: nowrap; }
 }
 
 .prism-footer { border-top: var(--hairline); padding: 36px 0 48px; }
