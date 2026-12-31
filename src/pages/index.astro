@@ -39,6 +39,12 @@ const featured = slms.find((s) => s.data.status === "LIVE") ?? slms[0];
           </div>
         </div>
 
+        <div>
+          <div class="hero-intro">
+            <p class="mono">Hi — I'm Avinash</p>
+            <p>A software engineer in Bangalore. Twenty years in software, the last ten in enterprise AI. Lately I've been interested in open-source AI — and in where it can fit inside a company.</p>
+            <a href="/about">More about me →</a>
+          </div>
         <div class="featured-card">
           <p class="mono">Featured — {featured.data.status}</p>
           <h3>{featured.data.name}</h3>
@@ -51,6 +57,7 @@ const featured = slms.find((s) => s.data.status === "LIVE") ?? slms[0];
             <a class="btn" href={`/slms/${featured.id}`}>Read the case study<span class="btn-arrow">→</span></a>
             {featured.data.modelUrl && <a class="btn outline" href={featured.data.modelUrl} target="_blank" rel="noopener">Model weights<span class="btn-arrow">↗</span></a>}
           </div>
+        </div>
         </div>
       </div>
     </div>

@@ -155,7 +155,12 @@ img { max-width: 100%; }
   font-family: var(--font-mono); font-size: 16px;
 }
 
-.featured-card { padding: 36px 0 0 48px; }
+.hero-intro { padding: 0 0 28px 48px; }
+@media (max-width: 991px) { .hero-intro { padding-left: 0; } }
+.hero-intro .mono { color: var(--positive-muted); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 10px; }
+.hero-intro p { color: var(--positive-muted); line-height: 1.6; max-width: 42ch; margin: 0 0 10px; }
+.hero-intro a { font-family: var(--font-mono); font-size: 13px; }
+.featured-card { padding: 0 0 0 48px; }
 @media (max-width: 991px) { .featured-card { padding-left: 0; } }
 .featured-card .mono { color: #9a6a14; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 12px; }
 .featured-card h3 { font-size: 28px; }
