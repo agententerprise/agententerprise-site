@@ -3,9 +3,9 @@ import GitHub from "@/assets/icons/github.svg"
 import RSS from "@/assets/icons/rss.svg"
 
 export const SITE = {
-  title: "AgentEnterprise",
+  title: "Agent Hangout",
   description:
-    "A repository of enterprise SLMs, architectures, and proof points",
+    "A hangout for enterprise agents on open-source AI — architectures, fine-tuned models, and proof points.",
   locale: "en-US",
   dir: "ltr",
   defaultPageImage: "/static/opengraph-image.png",
