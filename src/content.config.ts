@@ -53,6 +53,8 @@ const slms = defineCollection({
     codeUrl: z.url().optional(),
     description: z.string(),
     category: z.string(),
+    started: z.coerce.date().optional(),
+    draft: z.boolean().optional(),
   }),
 })
 
@@ -68,6 +70,8 @@ const architectures = defineCollection({
     stack: z.array(z.string()),
     description: z.string(),
     category: z.string(),
+    started: z.coerce.date().optional(),
+    draft: z.boolean().optional(),
   }),
 })
 
@@ -86,6 +90,8 @@ const proofPoints = defineCollection({
     codeUrl: z.url(),
     guideUrl: z.url().optional(),
     description: z.string(),
+    started: z.coerce.date().optional(),
+    draft: z.boolean().optional(),
   }),
 })
 

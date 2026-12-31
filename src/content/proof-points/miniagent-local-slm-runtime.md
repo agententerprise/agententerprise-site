@@ -11,6 +11,7 @@ status: LIVE
 videoUrl: https://youtube.com/miniagent-demo
 codeUrl: https://github.com/agententerprise/miniagent
 description: A lightweight Python framework for building agents that run on local, open-weight SLMs. Predictable tool calling, state management, and MCP integration.
+started: 2026-12-31
 ---
 
 ## The problem

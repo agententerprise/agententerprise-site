@@ -4,7 +4,7 @@ import Layout from "@/layouts/Layout.astro"
 import CollectionDetail from "@/components/CollectionDetail.astro"
 
 export async function getStaticPaths() {
-  const architectures = await getCollection("architectures")
+  const architectures = await getCollection("architectures", ({ data }) => !data.draft)
   return architectures.map((arch) => ({ params: { slug: arch.id }, props: { arch } }))
 }
 

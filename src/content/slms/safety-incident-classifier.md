@@ -11,6 +11,7 @@ industry:
   - Construction
 description: Planned fine-tuned SLM that classifies free-text safety incident descriptions into a taxonomy — slip/fall, chemical exposure, machinery injury, and more. Language understanding, not lookup.
 category: Classification & routing
+started: 2026-12-31
 ---
 
 ## Planned

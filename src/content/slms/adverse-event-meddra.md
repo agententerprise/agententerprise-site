@@ -10,6 +10,7 @@ industry:
   - Healthcare
 description: Planned fine-tuned SLM that maps free-text clinical descriptions of adverse events to standardized MedDRA terms, by semantic meaning rather than arbitrary IDs.
 category: Structured extraction
+started: 2026-12-31
 ---
 
 ## Planned

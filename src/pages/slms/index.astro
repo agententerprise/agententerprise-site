@@ -3,7 +3,7 @@ import { getCollection } from "astro:content"
 import Layout from "@/layouts/Layout.astro"
 import Card from "@/components/Card.astro"
 
-const slms = await getCollection("slms")
+const slms = await getCollection("slms", ({ data }) => !data.draft)
 
 // Task families, not architecture layers. Every model here is a
 // language-understanding task — classify, extract, or match from

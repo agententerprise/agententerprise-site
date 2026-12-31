@@ -2,7 +2,7 @@
 import { getCollection } from "astro:content"
 import CollectionIndex from "@/components/CollectionIndex.astro"
 
-const proofPoints = await getCollection("proofPoints")
+const proofPoints = await getCollection("proofPoints", ({ data }) => !data.draft)
 ---
 
 <CollectionIndex

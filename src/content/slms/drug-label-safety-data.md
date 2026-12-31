@@ -10,6 +10,7 @@ industry:
   - Healthcare
 description: Planned fine-tuned SLM that extracts structured safety fields — warnings, contraindications, side effects, dosage — from drug label text.
 category: Structured extraction
+started: 2026-12-31
 ---
 
 ## Planned

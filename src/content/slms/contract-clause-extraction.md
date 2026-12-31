@@ -10,6 +10,7 @@ industry:
   - Enterprise
 description: Planned fine-tuned SLM that identifies and classifies clauses in contracts — indemnification, limitation of liability, termination rights — from legal prose.
 category: Structured extraction
+started: 2026-12-31
 ---
 
 ## Planned

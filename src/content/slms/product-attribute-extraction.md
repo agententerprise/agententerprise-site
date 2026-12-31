@@ -10,6 +10,7 @@ industry:
   - Retail
 description: Planned fine-tuned SLM that extracts attributes — color, size, material, brand — from product descriptions.
 category: Product & catalog understanding
+started: 2026-12-31
 ---
 
 ## Planned

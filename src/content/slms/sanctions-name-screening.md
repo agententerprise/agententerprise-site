@@ -11,6 +11,7 @@ industry:
   - Trade Compliance
 description: Planned fine-tuned SLM that fuzzy-matches names against sanctions lists, handling initials, transliterations, typos, and partial matches.
 category: Name & entity matching
+started: 2026-12-31
 ---
 
 ## Planned

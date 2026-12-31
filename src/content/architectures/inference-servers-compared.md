@@ -10,6 +10,7 @@ stack:
   - SGLang
 description: An architecture-level comparison of inference engines — what they do, how they differ in batching, quantization and operational cost, and when each is the right choice.
 category: Runtime & harness
+started: 2026-12-31
 ---
 
 Before you harden a deployment or move it to a cloud, you have to answer

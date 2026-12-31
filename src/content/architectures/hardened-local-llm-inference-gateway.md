@@ -9,6 +9,7 @@ stack:
   - WireGuard/FRP
 description: A reference architecture for exposing local llama.cpp endpoints over HTTPS via Nginx, SSL/TLS, token auth, and rate limiting. Zero open router ports.
 category: Control plane & safety
+started: 2026-12-31
 ---
 
 Your applications need a local model over HTTPS. Opening the model port directly exposes an unauthenticated service to the internet. This design puts Nginx in front of it, checks the token and rate limit there, and keeps the model on localhost.

@@ -4,7 +4,7 @@ import Layout from "@/layouts/Layout.astro"
 import CollectionDetail from "@/components/CollectionDetail.astro"
 
 export async function getStaticPaths() {
-  const points = await getCollection("proofPoints")
+  const points = await getCollection("proofPoints", ({ data }) => !data.draft)
   return points.map((point) => ({ params: { slug: point.id }, props: { point } }))
 }
 

@@ -3,7 +3,7 @@ import { getCollection } from "astro:content"
 import Layout from "@/layouts/Layout.astro"
 import Card from "@/components/Card.astro"
 
-const architectures = await getCollection("architectures")
+const architectures = await getCollection("architectures", ({ data }) => !data.draft)
 
 // The five layers of an agentic architecture. A pattern combines
 // several of these; each page states which layers it covers.
