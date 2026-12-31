@@ -155,10 +155,10 @@ img { max-width: 100%; }
   font-family: var(--font-mono); font-size: 16px;
 }
 
-.hero-intro { padding: 0 0 28px 48px; }
+.hero-intro { padding: 0 0 28px 48px; border-bottom: var(--hairline); }
 @media (max-width: 991px) { .hero-intro { padding-left: 0; } }
-.hero-intro .mono { color: var(--positive-muted); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 10px; }
-.hero-intro p { color: var(--positive-muted); line-height: 1.6; max-width: 42ch; margin: 0 0 10px; }
+.hero-intro .mono { color: var(--positive-bold); text-transform: uppercase; letter-spacing: 0.08em; font-size: 14px; font-weight: 600; margin-bottom: 12px; }
+.hero-intro p { color: var(--positive); font-size: 18px; line-height: 1.55; max-width: 42ch; margin: 0 0 12px; }
 .hero-intro a { font-family: var(--font-mono); font-size: 13px; }
 .featured-card { padding: 0 0 0 48px; }
 @media (max-width: 991px) { .featured-card { padding-left: 0; } }
