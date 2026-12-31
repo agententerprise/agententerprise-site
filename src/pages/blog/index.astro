@@ -14,20 +14,24 @@ const posts = await getPosts()
     <h1>Blog</h1>
     <p class="subtitle">Notes on building enterprise AI systems that run on-prem.</p>
 
-    <div class="card-grid">
-      {posts.map((post) => (
-        <Card
-          href={`/blog/${post.id}`}
-          title={post.data.title}
-          description={post.data.description}
-          tags={post.data.tags ?? []}
-        >
-          <time datetime={post.data.date.toISOString()} class="card-date">
-            {formatDate(post.data.date)}
-          </time>
-        </Card>
-      ))}
-    </div>
+    {posts.length === 0 ? (
+      <p style="color: var(--positive-muted); font-style: italic; border: 1px dashed var(--positive-muted); padding: 20px;">No posts yet. Essays on open-source AI in the enterprise will appear here.</p>
+    ) : (
+      <div class="card-grid">
+        {posts.map((post) => (
+          <Card
+            href={`/blog/${post.id}`}
+            title={post.data.title}
+            description={post.data.description}
+            tags={post.data.tags ?? []}
+          >
+            <time datetime={post.data.date.toISOString()} class="card-date">
+              {formatDate(post.data.date)}
+            </time>
+          </Card>
+        ))}
+      </div>
+    )}
   </main>
 </Layout>
 

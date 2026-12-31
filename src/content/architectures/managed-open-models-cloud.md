@@ -8,6 +8,7 @@ stack:
   - Amazon Bedrock
   - SageMaker
 description: An architecture-level comparison of managed open-model services on Azure, GCP, and AWS — catalogs, deployment models, identity, networking, and when managed beats self-hosted.
+category: Hosting & deployment
 ---
 
 Open model files are free to download. So the cost is only hosting: the

@@ -63,7 +63,6 @@ img { max-width: 100%; }
   gap: 24px; padding: 18px 0;
 }
 .wordmark { font-family: var(--font-mono); font-size: 16px; font-weight: 500; text-decoration: none; letter-spacing: -0.02em; }
-.wordmark sup { font-size: 0.6em; }
 .nav-links { display: flex; gap: 32px; align-items: center; }
 .nav-link { font-family: var(--font-mono); font-size: 13px; text-decoration: none; padding: 4px 0; border-bottom: 2px solid transparent; }
 .nav-link:hover { border-bottom-color: var(--positive); }

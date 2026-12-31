@@ -1,23 +1,115 @@
 ---
 import { getCollection } from "astro:content"
-import CollectionIndex from "@/components/CollectionIndex.astro"
+import Layout from "@/layouts/Layout.astro"
+import Card from "@/components/Card.astro"
 
 const slms = await getCollection("slms")
+
+// Task families, not architecture layers. Every model here is a
+// language-understanding task — classify, extract, or match from
+// prose — because arbitrary ID lookup does not generalize.
+const categories = [
+  {
+    name: "Classification & routing",
+    blurb: "Sort free text into a fixed set of categories, then route it to the right tool or team.",
+  },
+  {
+    name: "Structured extraction",
+    blurb: "Pull structured fields out of documents and prose — the largest family, and the one with proof.",
+  },
+  {
+    name: "Name & entity matching",
+    blurb: "Decide whether two written forms refer to the same person or entity, across variants and typos.",
+  },
+  {
+    name: "Product & catalog understanding",
+    blurb: "Read product descriptions and return clean, queryable attributes.",
+  },
+]
+
+const slugify = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-")
+const countFor = (name: string) => slms.filter((s) => s.data.category === name).length
+const liveCount = slms.filter((s) => s.data.status === "LIVE").length
 ---
 
-<CollectionIndex
-  title="SLMs"
-  subtitle="Fine-tuned small language models for enterprise use cases. All running on 6GB GPUs. All on-prem. All open-source."
-  items={slms.map((slm) => ({
-    href: `/slms/${slm.id}`,
-    title: slm.data.name,
-    description: slm.data.task,
-    badge: slm.data.status,
-    badgeType: slm.data.status === "LIVE" ? "active" as const : "pending" as const,
-    meta: [
-      { label: "Accuracy", value: slm.data.accuracy },
-      { label: "GPU", value: slm.data.gpu },
-    ],
-    tags: slm.data.industry,
-  }))}
-/>
+<Layout>
+  <main class="page-index">
+    <div class="container">
+      <h1>SLMs</h1>
+      <p class="subtitle">
+        Fine-tuned small language models, organized by task family. Each
+        one is tuned for a single job, runs on a 6GB GPU, and stays
+        on-prem.
+      </p>
+      <p class="mono" style="color: var(--positive-muted); margin-bottom: 40px;">
+        {categories.length} task families · {slms.length} models · {liveCount} live · {slms.length - liveCount} planned
+      </p>
+
+      <div class="slm-layout">
+        <nav class="slm-rail" aria-label="SLM task families">
+          <p class="mono" style="text-transform: uppercase; letter-spacing: 0.08em; color: var(--positive-muted); margin-bottom: 16px;">Task families</p>
+          <ol style="list-style: none; margin: 0; padding: 0; display: grid; gap: 4px;">
+            {categories.map((cat, i) => (
+              <li>
+                <a
+                  href={`#${slugify(cat.name)}`}
+                  style="display: grid; grid-template-columns: 32px 1fr auto; gap: 12px; align-items: baseline; padding: 12px 0; border-top: var(--hairline); text-decoration: none;"
+                >
+                  <span class="mono" style="color: var(--positive-muted);">0{i + 1}</span>
+                  <span style="font-weight: 600;">{cat.name}</span>
+                  <span class="mono" style="color: var(--positive-muted);">{countFor(cat.name)}</span>
+                </a>
+              </li>
+            ))}
+          </ol>
+        </nav>
+
+        <div>
+          {categories.map((cat, i) => {
+            const items = slms.filter((s) => s.data.category === cat.name)
+            return (
+              <section id={slugify(cat.name)} style="margin-bottom: 56px; scroll-margin-top: 90px;">
+                <div style="display: flex; align-items: baseline; gap: 16px; border-top: 2px solid var(--positive); padding-top: 16px; margin-bottom: 8px;">
+                  <span class="mono" style="color: var(--positive-muted);">0{i + 1}</span>
+                  <h2 style="margin: 0;">{cat.name}</h2>
+                  <span class="mono" style="color: var(--positive-muted); margin-left: auto;">
+                    {items.length} model{items.length === 1 ? "" : "s"}
+                  </span>
+                </div>
+                <p class="subtitle" style="margin-bottom: 24px;">{cat.blurb}</p>
+                {items.length > 0 ? (
+                  <div class="card-grid">
+                    {items.map((slm) => (
+                      <Card
+                        href={`/slms/${slm.id}`}
+                        title={slm.data.name}
+                        description={slm.data.description}
+                        badge={slm.data.status}
+                        badgeType={slm.data.status === "LIVE" ? "active" : "pending"}
+                        meta={[
+                          { label: "Accuracy", value: slm.data.accuracy },
+                          { label: "GPU", value: slm.data.gpu },
+                        ]}
+                        tags={slm.data.industry}
+                      />
+                    ))}
+                  </div>
+                ) : (
+                  <p style="color: var(--positive-muted); font-style: italic; border: 1px dashed var(--positive-muted); padding: 20px;">No models yet in this family — planned.</p>
+                )}
+              </section>
+            )
+          })}
+        </div>
+      </div>
+    </div>
+  </main>
+  <style>
+    .slm-layout { display: grid; grid-template-columns: 260px 1fr; gap: 56px; align-items: start; }
+    .slm-rail { position: sticky; top: 90px; }
+    @media (max-width: 991px) {
+      .slm-layout { grid-template-columns: 1fr; }
+      .slm-rail { position: static; }
+    }
+  </style>
+</Layout>

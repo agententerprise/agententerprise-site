@@ -66,9 +66,10 @@ const slms = defineCollection({
     gpu: z.string(),
     status: z.enum(["LIVE", "COMING SOON"]),
     industry: z.array(z.string()),
-    modelUrl: z.url(),
-    codeUrl: z.url(),
+    modelUrl: z.url().optional(),
+    codeUrl: z.url().optional(),
     description: z.string(),
+    category: z.string(),
   }),
 })
 
@@ -83,6 +84,7 @@ const architectures = defineCollection({
     problem: z.string(),
     stack: z.array(z.string()),
     description: z.string(),
+    category: z.string(),
   }),
 })
 

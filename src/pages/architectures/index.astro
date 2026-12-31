@@ -1,17 +1,111 @@
 ---
 import { getCollection } from "astro:content"
-import CollectionIndex from "@/components/CollectionIndex.astro"
+import Layout from "@/layouts/Layout.astro"
+import Card from "@/components/Card.astro"
 
 const architectures = await getCollection("architectures")
+
+// The five layers of an agentic architecture. A pattern combines
+// several of these; each page states which layers it covers.
+const categories = [
+  {
+    name: "Runtime & harness",
+    blurb: "The loop that runs the agent — prompt, tools, memory, permissions — and the server underneath it.",
+  },
+  {
+    name: "Orchestration",
+    blurb: "How work is divided: single agent, supervisor and workers, multi-agent systems, deterministic workflows.",
+  },
+  {
+    name: "Tool & data integration",
+    blurb: "How an agent touches the real world — MCP servers, tool registries, and data access.",
+  },
+  {
+    name: "Control plane & safety",
+    blurb: "Auth, rate limits, guardrails, observability, and evals. The layer that makes an agent safe to run.",
+  },
+  {
+    name: "Hosting & deployment",
+    blurb: "Where it runs — self-hosted GPU, managed open models, or hybrid. A decision, not a product.",
+  },
+]
+
+const slugify = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-")
+const countFor = (name: string) => architectures.filter((a) => a.data.category === name).length
+const total = architectures.length
 ---
 
-<CollectionIndex
-  title="Architectures"
-  subtitle="Reference blueprints for enterprise AI systems. Hardened gateways, multi-tenant systems, deterministic guardrails."
-  items={architectures.map((arch) => ({
-    href: `/architectures/${arch.id}`,
-    title: arch.data.name,
-    description: arch.data.description,
-    tags: arch.data.stack,
-  }))}
-/>
+<Layout>
+  <main class="page-index">
+    <div class="container">
+      <h1>Architectures</h1>
+      <p class="subtitle">
+        A library of working agentic architecture patterns, organized by
+        layer. A pattern combines several layers and states its trade-offs.
+      </p>
+      <p class="mono" style="color: var(--positive-muted); margin-bottom: 40px;">
+        {categories.length} layers · {total} pattern{total === 1 ? "" : "s"} · {categories.filter((c) => countFor(c.name) === 0).length} layers planned
+      </p>
+
+      <div class="arch-layout">
+        <nav class="arch-rail" aria-label="Architecture categories">
+          <p class="mono" style="text-transform: uppercase; letter-spacing: 0.08em; color: var(--positive-muted); margin-bottom: 16px;">Layers</p>
+          <ol style="list-style: none; margin: 0; padding: 0; display: grid; gap: 4px;">
+            {categories.map((cat, i) => (
+              <li>
+                <a
+                  href={`#${slugify(cat.name)}`}
+                  style="display: grid; grid-template-columns: 32px 1fr auto; gap: 12px; align-items: baseline; padding: 12px 0; border-top: var(--hairline); text-decoration: none;"
+                >
+                  <span class="mono" style="color: var(--positive-muted);">0{i + 1}</span>
+                  <span style="font-weight: 600;">{cat.name}</span>
+                  <span class="mono" style="color: var(--positive-muted);">{countFor(cat.name)}</span>
+                </a>
+              </li>
+            ))}
+          </ol>
+        </nav>
+
+        <div>
+          {categories.map((cat, i) => {
+            const items = architectures.filter((a) => a.data.category === cat.name)
+            return (
+              <section id={slugify(cat.name)} style="margin-bottom: 56px; scroll-margin-top: 90px;">
+                <div style="display: flex; align-items: baseline; gap: 16px; border-top: 2px solid var(--positive); padding-top: 16px; margin-bottom: 8px;">
+                  <span class="mono" style="color: var(--positive-muted);">0{i + 1}</span>
+                  <h2 style="margin: 0;">{cat.name}</h2>
+                  <span class="mono" style="color: var(--positive-muted); margin-left: auto;">
+                    {items.length} pattern{items.length === 1 ? "" : "s"}
+                  </span>
+                </div>
+                <p class="subtitle" style="margin-bottom: 24px;">{cat.blurb}</p>
+                {items.length > 0 ? (
+                  <div class="card-grid">
+                    {items.map((arch) => (
+                      <Card
+                        href={`/architectures/${arch.id}`}
+                        title={arch.data.name}
+                        description={arch.data.description}
+                        tags={arch.data.stack}
+                      />
+                    ))}
+                  </div>
+                ) : (
+                  <p style="color: var(--positive-muted); font-style: italic; border: 1px dashed var(--positive-muted); padding: 20px;">No patterns yet in this layer — planned.</p>
+                )}
+              </section>
+            )
+          })}
+        </div>
+      </div>
+    </div>
+  </main>
+  <style>
+    .arch-layout { display: grid; grid-template-columns: 260px 1fr; gap: 56px; align-items: start; }
+    .arch-rail { position: sticky; top: 90px; }
+    @media (max-width: 991px) {
+      .arch-layout { grid-template-columns: 1fr; }
+      .arch-rail { position: static; }
+    }
+  </style>
+</Layout>
