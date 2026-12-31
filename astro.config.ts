@@ -12,7 +12,7 @@ import { headingNamespace } from "./src/lib/heading-namespace"
 import { headingAnchors } from "./src/lib/heading-anchors"
 
 export default defineConfig({
-  site: "https://agenthangout.github.io",
+  site: "https://agententerprise.github.io",
   compressHTML: true,
   prefetch: { prefetchAll: true },
   integrations: [

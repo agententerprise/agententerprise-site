@@ -72,7 +72,7 @@ roadmap or pricing page.
 
 ## What this site does with that
 
-This hangout is a library, not a product. It shares
+AgentEnterprise is a library, not a product. It shares
 custom-trained models, reference architectures, and checks
 designed to run on enterprise hardware — so the work is usable,
 not just published. Each architecture page states how an agent
