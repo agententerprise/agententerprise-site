@@ -27,8 +27,8 @@ const d = slm.data
       { label: "Industries", value: d.industry.join(", ") },
     ]}
     resources={[
-      { label: "Model Weights", hint: "Hugging Face", url: d.modelUrl, kind: "model" },
-      { label: "Source Code", hint: "GitHub", url: d.codeUrl, kind: "code" },
+      ...(d.modelUrl ? [{ label: "Model Weights", hint: "Hugging Face", url: d.modelUrl, kind: "model" as const }] : []),
+      ...(d.codeUrl ? [{ label: "Source Code", hint: "GitHub", url: d.codeUrl, kind: "code" as const }] : []),
     ]}
   >
     <Content />

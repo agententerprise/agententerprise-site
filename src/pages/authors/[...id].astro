@@ -27,14 +27,16 @@ const posts = (await getPosts()).filter((post) =>
 
 <Layout crumbs={[{ label: name, href: `/authors/${author.id}` }]}>
   <MetaPage slot="head" title={`${name} (Author)`} description={bio} noindex />
-  <header>
-    <ul>
-      <AuthorCard author={author} />
-    </ul>
-  </header>
+  <main class="page-index">
+    <div class="container">
+    <header style="margin-bottom: 48px;">
+      <ul style="list-style: none; margin: 0; padding: 0;">
+        <AuthorCard author={author} />
+      </ul>
+    </header>
 
-  <section>
-    <h2>Posts</h2>
+    <section>
+      <h2 style="margin-bottom: 24px;">Posts</h2>
     {posts.length > 0 ? (
       <div class="card-grid">
         {posts.map((post) => (
@@ -51,38 +53,9 @@ const posts = (await getPosts()).filter((post) =>
         ))}
       </div>
     ) : (
-      <p>No posts yet.</p>
-    )}
-  </section>
+      <p style="color: var(--positive-muted);">No posts yet.</p>
+      )}
+    </section>
+    </div>
+  </main>
 </Layout>
-
-<style>
-  header {
-    margin-block-end: var(--space-l);
-  }
-
-  section {
-    h2 {
-      margin-block-end: var(--space-s);
-      font-size: var(--step-1);
-      line-height: calc(var(--leading-offset) + 1em);
-      font-weight: var(--font-weight-medium);
-    }
-
-    .card-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: var(--space-s);
-    }
-
-    .card-date {
-      font-size: var(--step--1);
-      color: var(--muted-foreground);
-      margin-block-start: var(--space-2xs);
-    }
-
-    > p {
-      color: var(--muted-foreground);
-    }
-  }
-</style>

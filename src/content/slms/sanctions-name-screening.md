@@ -24,6 +24,8 @@ Given a name, the model judges whether it matches an entry on a
 sanctions list — handling variants such as initials, word order,
 transliterations, and typos.
 
+Built on an open-weight model, planned to run on-prem.
+
 ## Why an SLM fits
 
 Name matching is a language understanding task: the model learns

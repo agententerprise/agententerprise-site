@@ -23,8 +23,9 @@ const { title, subtitle, items } = Astro.props
 
 <Layout>
   <main class="page-index">
+    <div class="container">
     <h1>{title}</h1>
-    <p class="subtitle">{subtitle}</p>
+    <p class="subtitle" style="margin-bottom: 40px;">{subtitle}</p>
 
     <div class="card-grid">
       {items.map((item) => (
@@ -38,6 +39,7 @@ const { title, subtitle, items } = Astro.props
           meta={item.meta ?? []}
         />
       ))}
+    </div>
     </div>
   </main>
 </Layout>

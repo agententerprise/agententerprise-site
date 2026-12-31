@@ -23,6 +23,8 @@ Given a free-text clinical description — "patient experienced
 nausea and vomiting" — the model returns the corresponding MedDRA
 terms ("Nausea", "Vomiting").
 
+Built on an open-weight model, planned to run on-prem.
+
 ## Why an SLM fits
 
 The mapping is based on meaning: clinical words *mean* the MedDRA

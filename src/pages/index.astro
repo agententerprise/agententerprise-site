@@ -17,17 +17,11 @@ const featured = slms.find((s) => s.data.status === "LIVE") ?? slms[0];
       <div class="hero-grid">
         <div class="hero-left">
           <div class="badge inverted" style="margin-bottom: 28px;">A library of working agentic architecture patterns</div>
-          <h1>Architectures for enterprise agents.</h1>
+          <h1>Enterprise agents with open-source AI.</h1>
           <p class="hero-lead">
-            Built and measured on open-weight models — patterns for how
-            an agent connects to tools, data, and guardrails in a real
-            enterprise, and what happens when it runs on your own
-            hardware.
-          </p>
-          <p style="color: var(--positive-muted); max-width: 48ch;">
-            No vendor, no pitch. Just architectures, fine-tuned
-            models, and measurements from work that actually ran —
-            read it, copy it, argue with it.
+            A repository of information for running agents inside an
+            enterprise with open-source AI: architectures, models, and
+            approaches.
           </p>
           <div class="btn-wrapper">
             <a class="btn" href="/architectures"><code>Browse architectures</code><span class="btn-arrow">→</span></a>
@@ -47,7 +41,7 @@ const featured = slms.find((s) => s.data.status === "LIVE") ?? slms[0];
           <p class="mono">Featured — {featured.data.status}</p>
           <h3>{featured.data.name}</h3>
           <p>{featured.data.description}</p>
-          <dl style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 24px 0 28px;">
+          <dl style="display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 16px; margin: 24px 0 28px;">
             <div><dt class="mono" style="color: var(--positive-muted); text-transform: uppercase; letter-spacing: 0.08em; font-size: 12px;">Accuracy</dt><dd style="margin: 4px 0 0; font-weight: 600;">{featured.data.accuracy}</dd></div>
             <div><dt class="mono" style="color: var(--positive-muted); text-transform: uppercase; letter-spacing: 0.08em; font-size: 12px;">GPU</dt><dd style="margin: 4px 0 0; font-weight: 600;">{featured.data.gpu}</dd></div>
           </dl>
@@ -100,31 +94,9 @@ const featured = slms.find((s) => s.data.status === "LIVE") ?? slms[0];
   </section>
 
   <section class="section rose">
-    <div class="container" style="padding: 56px 0;">
-      <p class="mono" style="text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 12px;">About this library</p>
-      <h2 style="max-width: 30ch; margin: 0 0 16px;">Patterns you can read, copy, and argue with.</h2>
-      <p style="color: var(--positive-muted); max-width: 60ch;">
-        Each pattern shows how an agent is wired into real systems —
-        which tools it may call, where the guardrails sit, and how
-        failures are contained. The models are the evidence: small,
-        open-weight models fine-tuned for one job, running on standard
-        hardware with data that never leaves the building.
-      </p>
-      <p style="color: var(--positive-muted); max-width: 60ch;">
-        The measurements are what happened when it ran — accuracy,
-        throughput, and the failures along the way. Nothing here is
-        a product. It is a record of work, shared so the next team
-        does not have to rediscover it.
-      </p>
-      <p class="mono" style="text-transform: uppercase; letter-spacing: 0.08em; margin: 36px 0 12px;">In the library:</p>
-      <ul style="list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; max-width: 720px;">
-        <li style="display: grid; grid-template-columns: 180px 1fr; gap: 24px; border-top: 1px solid var(--positive); padding-top: 16px;"><strong>Agentic Architectures</strong><span style="color: var(--positive-muted);">Patterns for MCP, A2A, gateways, and multi-tenant agent systems.</span></li>
-        <li style="display: grid; grid-template-columns: 180px 1fr; gap: 24px; border-top: 1px solid var(--positive); padding-top: 16px;"><strong>Open-weight Models</strong><span style="color: var(--positive-muted);">Fine-tuned SLMs, one job each, with the training notes attached.</span></li>
-        <li style="display: grid; grid-template-columns: 180px 1fr; gap: 24px; border-top: 1px solid var(--positive); padding-top: 16px;"><strong>Measurements</strong><span style="color: var(--positive-muted);">Proof points and blog notes — results, benchmarks, and what broke.</span></li>
-      </ul>
-      <div class="btn-wrapper" style="margin-top: 32px;">
-        <a class="btn" href="/about">About the work<span class="btn-arrow">→</span></a>
-      </div>
+    <div class="container" style="padding: 28px 0; display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap;">
+      <p style="margin: 0; font-weight: 600; max-width: 48ch;">Architectures, models, and approaches.</p>
+      <a class="btn" href="/about">About the work<span class="btn-arrow">→</span></a>
     </div>
   </section>
 </Layout>

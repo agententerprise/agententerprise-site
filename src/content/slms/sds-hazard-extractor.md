@@ -9,7 +9,7 @@ industry:
   - Chemicals
   - Pharma
   - EHS
-description: Fine-tuned Gemma 3 4B that reads Safety Data Sheet hazard sections and returns structured JSON — signal word, H-codes, P-codes, and CAS numbers. Masked LoRA training, merged and quantized to Q4_K_M. Runs on a consumer GPU, on-prem.
+description: Fine-tuned open-weight Gemma 3 4B that reads Safety Data Sheet hazard sections and returns structured JSON — signal word, H-codes, P-codes, and CAS numbers. Masked LoRA training, merged and quantized to Q4_K_M. Runs on a consumer GPU, on-prem.
 category: Structured extraction
 ---
 

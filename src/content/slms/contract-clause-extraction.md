@@ -23,6 +23,8 @@ Given contract text, the model returns the clause types present
 and where they appear — indemnification, limitation of liability,
 termination rights, and similar.
 
+Built on an open-weight model, planned to run on-prem.
+
 ## Why an SLM fits
 
 Legal language has consistent patterns across contracts. The model

@@ -8,38 +8,16 @@ const tags = await getTags()
 
 <Layout crumbs={[{ label: "Tags", href: "/tags" }]}>
   <MetaPage slot="head" title="Tags" noindex />
-  <ul>
-    {[...tags].map(([tag, posts]) => (
-        <li>
-          <a href={`/tags/${tag}`}>#{tag}<tag-count>{posts.length}</tag-count></a>
-        </li>
-      ))}
-  </ul>
+  <main class="page-index">
+    <div class="container">
+      <h1>Tags</h1>
+      <ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px;">
+        {[...tags].map(([tag, posts]) => (
+          <li>
+            <a href={`/tags/${tag}`} class="stack-pill" style="text-decoration: none;">#{tag} <span style="opacity: 0.6;">{posts.length}</span></a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </main>
 </Layout>
-
-<style>
-  ul {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-2xs);
-
-    a {
-      display: inline-block;
-      padding-inline: var(--space-2xs);
-      font-size: var(--step--1);
-      color: var(--muted-foreground);
-      background-color: color-mix(in oklab, var(--muted) 50%, transparent);
-      border-radius: var(--radius-full);
-      text-decoration-line: none;
-
-      &:hover {
-        color: var(--foreground);
-      }
-
-      tag-count {
-        margin-inline-start: var(--space-3xs);
-        opacity: 0.6;
-      }
-    }
-  }
-</style>

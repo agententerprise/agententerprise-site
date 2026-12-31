@@ -22,6 +22,8 @@ measurement yet.
 Given a product description — "red leather handbag, size M" — the
 model returns structured attributes: color, material, size, brand.
 
+Built on an open-weight model, planned to run on-prem.
+
 ## Why an SLM fits
 
 Product description language has recognizable attribute patterns

@@ -66,7 +66,12 @@ img { max-width: 100%; }
 .nav-links { display: flex; gap: 32px; align-items: center; }
 .nav-link { font-family: var(--font-mono); font-size: 13px; text-decoration: none; padding: 4px 0; border-bottom: 2px solid transparent; }
 .nav-link:hover { border-bottom-color: var(--positive); }
-@media (max-width: 767px) { .nav-links { display: none; } }
+@media (max-width: 767px) {
+  .prism-nav { flex-wrap: wrap; padding: 14px 0 12px; }
+  .nav-links { order: 2; width: 100%; gap: 20px; overflow-x: auto; scrollbar-width: none; }
+  .nav-links::-webkit-scrollbar { display: none; }
+  .nav-link { white-space: nowrap; }
+}
 
 .prism-footer { border-top: var(--hairline); padding: 36px 0 48px; }
 .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 36px; }
@@ -139,9 +144,10 @@ img { max-width: 100%; }
 .hero-lead { font-size: 20px; line-height: 1.5; max-width: 500px; }
 
 .hero-stats {
-  display: flex; align-items: stretch; gap: 24px;
+  display: flex; align-items: stretch; gap: 24px; flex-wrap: wrap;
   border-top: var(--hairline); padding-top: 24px; margin-top: 48px;
 }
+@media (max-width: 575px) { .hero-stats .pipe { display: none; } }
 .hero-stats .stat { display: flex; align-items: center; gap: 12px; }
 .hero-stats .stat .num { font-family: var(--font-mono); font-size: 18px; }
 .icon-chip {
@@ -198,7 +204,7 @@ img { max-width: 100%; }
 
 .detail-page { max-width: 860px; margin-inline: auto; padding: 64px 24px 80px; }
 .detail-header { border-bottom: var(--hairline); padding-bottom: 36px; margin-bottom: 48px; }
-.breadcrumbs { display: flex; gap: 10px; font-family: var(--font-mono); font-size: 13px; color: var(--positive-muted); margin-bottom: 32px; }
+.breadcrumbs { display: flex; flex-wrap: wrap; gap: 10px; font-family: var(--font-mono); font-size: 13px; color: var(--positive-muted); margin-bottom: 32px; }
 .breadcrumbs a { text-decoration: none; }
 .breadcrumbs a:hover { text-decoration: underline; }
 .breadcrumbs [aria-current="page"] { color: var(--positive-bold); }
@@ -254,7 +260,7 @@ img { max-width: 100%; }
 .callout strong { font-family: var(--font-mono); font-size: 13px; text-transform: uppercase; letter-spacing: 0.06em; display: block; margin-bottom: 8px; }
 
 /* About page specifics */
-.about-author .author-bio { color: var(--positive-muted); }
+.about-author .author-bio { color: var(--positive-muted); white-space: pre-line; line-height: 1.7; }
 .author-socials { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 16px; }
 .social-link { font-family: var(--font-mono); font-size: 13px; border: 1px solid var(--positive); padding: 6px 12px; text-decoration: none; }
 .social-link:hover { background: var(--positive); color: var(--negative); }

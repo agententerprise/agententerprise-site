@@ -31,7 +31,11 @@ const { tag, posts } = Astro.props
     description={`A collection of posts tagged with ${tag}.`}
     noindex
   />
-  <div class="card-grid">
+  <main class="page-index">
+    <div class="container">
+      <h1>#{tag}</h1>
+      <p class="subtitle" style="margin-bottom: 40px;">Posts tagged with {tag}.</p>
+      <div class="card-grid">
     {posts.map((post) => (
       <Card
         href={`/blog/${post.id}`}
@@ -43,20 +47,8 @@ const { tag, posts } = Astro.props
           {formatDate(post.data.date)}
         </time>
       </Card>
-    ))}
-  </div>
+        ))}
+      </div>
+    </div>
+  </main>
 </Layout>
-
-<style>
-  .card-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: var(--space-s);
-  }
-
-  .card-date {
-    font-size: var(--step--1);
-    color: var(--muted-foreground);
-    margin-block-start: var(--space-2xs);
-  }
-</style>

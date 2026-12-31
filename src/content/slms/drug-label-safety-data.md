@@ -22,6 +22,8 @@ measurement yet.
 Given a drug label, the model returns structured fields:
 warnings, contraindications, side effects, and dosage.
 
+Built on an open-weight model, planned to run on-prem.
+
 ## Why an SLM fits
 
 FDA requires standardized sections in drug labels, so the language

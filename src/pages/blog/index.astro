@@ -11,8 +11,9 @@ const posts = await getPosts()
 <Layout>
   <MetaPage slot="head" title="Blog" />
   <main class="page-index">
+    <div class="container">
     <h1>Blog</h1>
-    <p class="subtitle">Notes on building enterprise AI systems that run on-prem.</p>
+    <p class="subtitle" style="margin-bottom: 40px;">Notes on building enterprise AI systems that run on-prem.</p>
 
     {posts.length === 0 ? (
       <p style="color: var(--positive-muted); font-style: italic; border: 1px dashed var(--positive-muted); padding: 20px;">No posts yet. Essays on open-source AI in the enterprise will appear here.</p>
@@ -32,40 +33,6 @@ const posts = await getPosts()
         ))}
       </div>
     )}
+    </div>
   </main>
 </Layout>
-
-<style>
-  .page-index {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: var(--space-m);
-  }
-
-  .page-index h1 {
-    font-size: var(--step-2);
-    font-weight: 700;
-    margin-block-end: var(--space-s);
-    color: var(--foreground);
-    line-height: 1.2;
-  }
-
-  .subtitle {
-    font-size: var(--step-1);
-    color: var(--muted-foreground);
-    margin-block-end: var(--space-l);
-    line-height: 1.6;
-  }
-
-  .card-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: var(--space-s);
-  }
-
-  .card-date {
-    font-size: var(--step--1);
-    color: var(--muted-foreground);
-    margin-block-start: var(--space-2xs);
-  }
-</style>

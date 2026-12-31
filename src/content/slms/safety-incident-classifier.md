@@ -24,6 +24,8 @@ Given a free-text safety incident report, the model returns the
 incident category from a fixed taxonomy. "Worker slipped on wet
 floor" → slip/fall. "Chemical splash to eye" → chemical exposure.
 
+Built on an open-weight model, planned to run on-prem.
+
 ## Why an SLM fits
 
 Incident descriptions are prose with recognizable patterns. The
