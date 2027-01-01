@@ -33,10 +33,9 @@ durable part; re-run it with the day's prices before you commit.
   cannot serve a chatty customer app and a nightly batch job well.
 - Use cloud identity, not API keys. Use private networking, not public
   URLs.
-- Managed means your prompts leave your network and run in the
-  vendor's region. Region pinning and private endpoints control
-  *where* they go; they do not keep data inside your VPC. If data must
-  never leave, that is the self-hosted architecture.
+- The endpoint lives inside your virtual network: private endpoint,
+  private DNS, firewall rules, region pinning, cloud identity. The
+  data stays inside your boundary, in the region you choose.
 - This page is about open weights only, and about architecture — not
   self-hosting on VMs (that is the local architecture with a different
   address).
@@ -140,32 +139,50 @@ on a calendar. Scale down when the dedicated bill exceeds what
 serverless would have charged for the same tokens — run that
 comparison monthly, because prices move.
 
-## Data: where your prompts actually go
+## Data: the endpoint lives inside your virtual network
 
-This is the part vendors phrase carefully. Be precise about it.
+In today's cloud, "inside the organisation" means inside your
+virtual network. A managed endpoint, set up the right way, is exactly
+that: a resource in your subscription, reachable only from your
+virtual network, pinned to a region you choose. The model runs on
+vendor GPUs — but the endpoint belongs to you, the same way a VM in
+your VNet does. What matters is the boundary, and the boundary is
+yours. Here is how it is put in place.
 
-- **Prompts leave your network.** A managed endpoint runs on the
-  vendor's GPUs, in the vendor's region. Private endpoints and VPC
-  peering stop the traffic crossing the *public* internet, but the
-  inference still happens off your hardware.
-- **Region pinning controls where, not whether.** Global routing is
-  cheapest (about 10% cheaper than regional on Bedrock and Vertex);
-  a regional endpoint keeps inference inside one region or a
-  geographic area. Pick regional when a data-residency rule requires
-  it, and budget the premium.
-- **No training on your data, by contract.** Azure, GCP, and AWS all
-  state they do not use customer prompts or responses to train their
-  models. Logging is separate: request logging can be switched on or
-  off, and some features (observability, evaluations) log by default
-  unless you disable them. Check the logging defaults on day one.
-- **Identity is the boundary.** Cloud identity tokens (Entra ID, IAM
-  roles, Google credentials) give per-user attribution and instant
-  revocation. An API key in a config file gives neither.
+- **Private endpoint (Azure) / VPC endpoint (AWS) / Private Service
+  Connect (GCP).** The endpoint gets a private IP address inside your
+  virtual network. Your app calls it over that private address.
+  Traffic never crosses the public internet — no public URL, no
+  internet route.
+- **Private DNS zone.** The endpoint's name resolves to the private
+  IP only. If the private path is down, the call fails closed
+  instead of falling back to a public address.
+- **Network Security Groups / security groups and firewall rules.**
+  Only the subnets and workloads you allow can reach the endpoint.
+  Everyone else is refused at the network layer, before the model
+  ever sees a request.
+- **Cloud identity, not API keys.** Entra ID (Azure), IAM roles
+  (AWS), and Google service accounts authenticate every call with a
+  short-lived token. You see exactly who called, and revoking access
+  is one action in the identity provider.
+- **Region pinning.** A regional or in-region endpoint keeps the
+  inference inside one region or one geographic area. Global routing
+  is about 10% cheaper, but it lets the vendor route anywhere. Pick
+  regional when a residency rule requires it, and budget the
+  premium.
+- **No training on your data.** Azure, AWS, and Google all state
+  they do not use customer prompts or responses to train their
+  models. For open weights this is doubly clear: the model files are
+  public and identical everywhere, and inference just runs those
+  fixed weights on your prompt. Turn request logging off on day one
+  — some observability features log by default unless disabled.
 
-If a rule says data must never leave your network or your VPC, managed
-inference is disqualified — that is what the local architecture is
-for. Managed is the choice when data may leave, provided it lands in
-a region you approve, over a private path, with logging off.
+With these in place, the data stays inside your virtual network
+boundary, in the region you pinned, under your identity. That is the
+same security posture as any other workload you run in the cloud.
+Self-hosting on your own GPU is the next step out — full control of
+the model process itself — but for most teams the VPC-native managed
+endpoint is the right place to start.
 
 ## What "managed" actually means
 
