@@ -16,8 +16,7 @@ started: 2026-12-31
 
 ## Planned
 
-This model is planned, not built. Nothing on this page is a
-measurement yet.
+This model is planned, not built.
 
 ## What it will do
 
@@ -30,7 +29,7 @@ Built on an open-weight model, planned to run on-prem.
 ## Why an SLM fits
 
 Incident descriptions are prose with recognizable patterns. The
-model learns what an incident description *looks like*, which
+model learns what an incident description looks like, which
 generalizes to unseen incidents — unlike arbitrary ID lookup, where
 a fine-tuned model memorizes the training set and fails on new
 entries.

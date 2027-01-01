@@ -15,17 +15,17 @@ draft: true
 
 ## The problem
 
-Enterprises have support tickets, system logs, and customer feedback,
-but they do not know what to build next. Pre-sales teams spend weeks
-reading this data by hand to find use cases for AI. The work is slow,
-and different people reach different conclusions.
+Enterprises have support tickets, system logs, and customer
+feedback, but they do not know what to build next. Pre-sales teams
+spend weeks reading this data by hand to find use cases for AI. The
+work is slow, and different people reach different conclusions.
 
-## What we are building
+## What this is
 
 A fine-tuned Qwen3 4B model that reads a client's tickets, logs, and
 feedback. It finds the problems that come up again and again, ranks
-candidate use cases by frequency, impact, and feasibility, and returns
-a prioritized list with the evidence behind each one.
+candidate use cases by frequency, impact, and feasibility, and
+returns a prioritized list with the evidence behind each one.
 
 The model runs on llama.cpp, fully on-prem. It applies the same
 criteria to every client, and every recommendation comes with the
@@ -33,7 +33,7 @@ tickets and logs that support it.
 
 ## Status
 
-**COMING SOON** — In development. Expected Q4 2027.
+In development. Expected Q4 2027.
 
 ## Technical details
 

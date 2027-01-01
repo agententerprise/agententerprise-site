@@ -13,39 +13,41 @@ category: Runtime & harness
 started: 2026-12-31
 ---
 
-Before you harden a deployment or move it to a cloud, you have to answer
-a prior question: *what is serving the model?* An inference server is
-not the model. It is the layer that turns model weights into an API.
-That layer decides your throughput, your latency, and how much of your
-time goes to operations. Choosing it wrong costs more than choosing the
-wrong model.
+Before you harden a deployment or move it to a cloud, you have to
+answer a prior question: what is serving the model? An inference
+server is not the model. It is the layer that turns model weights
+into an API. That layer decides your throughput, your latency, and
+how much of your time goes to operations. Choosing it wrong costs
+more than choosing the wrong model.
 
 ## TL;DR
 
-- An inference server turns model weights into an API. The API is mostly
-  the same everywhere; the engine behind it is where engines differ.
-- Pick by workload shape (one user vs hundreds, short vs long context),
+- An inference server turns model weights into an API. The API is
+  mostly the same everywhere; the engine behind it is where engines
+  differ.
+- Pick by workload (one user vs hundreds, short vs long context),
   not by benchmark headlines.
-- Quantization is a serving decision, made with the engine, not with the
-  model.
+- Quantization is a serving decision, made with the engine, not with
+  the model.
 - This page is about inference only — no training, no managed clouds
-  (see *Managed Open Models in the Cloud*), and no benchmark numbers:
-  measure on your model, on your GPU.
+  (see *Managed Open Models in the Cloud*), and no benchmark
+  numbers: measure on your model, on your GPU.
 
 ## What an inference server does
 
-A raw model file does nothing on its own. It needs a runtime that loads
-weights into GPU memory, runs the model, and keeps track of what each
-request has already seen. That memory has a name: the **KV cache**. The
-inference server wraps the runtime in an HTTP API, usually
-OpenAI-compatible, so applications can call it without knowing anything
-about GPUs.
+A raw model file does nothing on its own. It needs a runtime that
+loads weights into GPU memory, runs the model, and keeps track of
+what each request has already seen. That memory has a name: the
+**KV cache**. The inference server wraps the runtime in an HTTP API,
+usually OpenAI-compatible, so applications can call it without
+knowing anything about GPUs.
 
-Two things follow from this. First, the API contract is mostly stable
-across engines, so switching engines is usually a configuration change,
-not an application rewrite. Second, everything that matters for
-performance — batching, KV-cache management, quantization, kernel
-quality — lives inside the engine. That is where the engines differ.
+Two things follow from this. First, the API contract is mostly
+stable across engines, so switching engines is usually a
+configuration change, not an application rewrite. Second, everything
+that matters for performance — batching, KV-cache management,
+quantization, kernel quality — lives inside the engine. That is
+where the engines differ.
 
 ## Anatomy
 
@@ -59,10 +61,10 @@ quality — lives inside the engine. That is where the engines differ.
 | Model engine | Runs the forward pass: kernels, quantization, sampling | Determines raw speed and numerical behaviour. |
 | Weights | The model file, usually quantized (GGUF, AWQ, GPTQ, FP8) | Sets the memory floor for everything above it. |
 
-The API server and the engine are often one process (llama.cpp, vLLM,
-SGLang), but they are separate ideas. The hardening architecture in
-*Hardened Local LLM Inference Gateway* protects the API server,
-whatever engine sits behind it.
+The API server and the engine are often one process (llama.cpp,
+vLLM, SGLang), but they are separate ideas. The hardening
+architecture in *Hardened Local LLM Inference Gateway* protects the
+API server, whatever engine sits behind it.
 
 ## The engines
 
@@ -78,13 +80,13 @@ whatever engine sits behind it.
 
 ### Start with the workload, not the benchmark
 
-One user on one GPU and 200 concurrent users with 32k contexts tend to
-be different problems. In practice llama.cpp tends to handle the first
-well and struggles with the second; vLLM is usually the better fit for
-the second. No engine is clearly best at both — and because the API is
-compatible, you can usually change your mind later. Benchmark numbers
-age in weeks and depend on model, quantization, and hardware. Measure
-on your model, on your GPU.
+One user on one GPU and 200 concurrent users with 32k contexts tend
+to be different problems. In practice llama.cpp tends to handle the
+first well and struggles with the second; vLLM is usually the better
+fit for the second. No engine is clearly best at both — and because
+the API is compatible, you can usually change your mind later.
+Benchmark numbers age in weeks and depend on model, quantization,
+and hardware. Measure on your model, on your GPU.
 
 ### Quantization is a serving decision
 
@@ -98,40 +100,41 @@ memory is tight.
 
 ### Standardize on the OpenAI-compatible API
 
-Require every engine to speak `/v1/chat/completions`, `/v1/models`, and
-`/health`. Then your gateway, your clients, and your tests target the
-contract, not the engine. This is what makes switching engines a
+Require every engine to speak `/v1/chat/completions`, `/v1/models`,
+and `/health`. Then your gateway, your clients, and your tests target
+the contract, not the engine. This is what makes switching engines a
 configuration change instead of a rewrite.
 
 ### One model per process
 
 Every loaded model pins its weights and KV cache in GPU memory. A
-process serving five models has five memory footprints and one scheduler
-fighting over them. One model per process keeps memory accounting
-honest and lets you scale by adding processes or hosts.
+process serving five models has five memory footprints and one
+scheduler fighting over them. One model per process keeps memory
+accounting honest and lets you scale by adding processes or hosts.
 
 ### Run it as infrastructure
 
 Run the engine as a supervised service — systemd or a container
-orchestrator — with health checks and restart on failure. Engines crash
-on out-of-memory errors, bad requests, and driver updates. An
-unsupervised process turns a transient error into a permanent outage.
-The gateway architecture assumes the backend can be restarted without
-the edge noticing.
+orchestrator — with health checks and restart on failure. Engines
+crash on out-of-memory errors, bad requests, and driver updates. An
+unsupervised process turns a transient error into a permanent
+outage. The gateway architecture assumes the backend can be
+restarted without the edge noticing.
 
 ## What this gives up
 
-- **Throughput vs. simplicity.** llama.cpp deploys in minutes. vLLM and
-  TensorRT-LLM deploy in days and need GPU-stack expertise. Pay that
-  cost only when concurrency demands it.
+- **Throughput vs. simplicity.** llama.cpp deploys in minutes. vLLM
+  and TensorRT-LLM deploy in days and need GPU-stack expertise. Pay
+  that cost only when concurrency demands it.
 - **Quantization vs. fidelity.** Every bit you drop saves memory and
-  speed and costs a little quality. At Q4 the cost is usually acceptable
-  for chat and extraction. At FP16 it is zero — but the model may not
-  fit. There is no free lunch, only a trade you should make on purpose.
+  speed and costs a little quality. At Q4 the cost is usually
+  acceptable for chat and extraction. At FP16 it is zero — but the
+  model may not fit. There is no free lunch, only a trade you should
+  make on purpose.
 - **Engine lock-in at the edges.** The chat API is portable. Features
-  like prefix caching, structured output, and tool-call parsing behave
-  differently per engine. Test the features you use, not just "hello
-  world".
+  like prefix caching, structured output, and tool-call parsing
+  behave differently per engine. Test the features you use, not just
+  "hello world".
 - **CPU inference is a fallback, not a strategy.** llama.cpp on CPU
   works and is useful for tiny models and demos. For anything
   latency-sensitive, it is not the plan.
@@ -148,20 +151,23 @@ the edge noticing.
 
 ## Where it grows next
 
-1. **More concurrency** — llama.cpp to vLLM or SGLang, on the same API
-   contract.
-2. **More scale** — engine hosts behind a gateway that routes by model.
-   The gateway stays; the backend becomes a pool.
+1. **More concurrency** — llama.cpp to vLLM or SGLang, on the same
+   API contract.
+2. **More scale** — engine hosts behind a gateway that routes by
+   model. The gateway stays; the backend becomes a pool.
 3. **More models** — a registry with per-model engine profiles
-   (quantization, context, batching) instead of hand-tuned launch flags.
+   (quantization, context, batching) instead of hand-tuned launch
+   flags.
 4. **Managed** — when operating GPU hosts stops paying, the same
-   OpenAI-compatible clients move to a managed endpoint (see *Managed
-   Open Models in the Cloud*). The application code does not change.
+   OpenAI-compatible clients move to a managed endpoint (see
+   *Managed Open Models in the Cloud*). The application code does
+   not change.
 
 ## Appendix: connecting an engine to a GPU
 
-The mechanics are engine-specific. The shape is always the same: build
-with GPU support, load weights, bind an address, verify health.
+The mechanics are engine-specific. The pattern is always the same:
+build with GPU support, load weights, bind an address, verify
+health.
 
 **llama.cpp** (single binary, GGUF):
 

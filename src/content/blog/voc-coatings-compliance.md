@@ -22,7 +22,7 @@ the EU, US federal rules, and Canada each have different limits.
 Today, teams check each formulation against each jurisdiction by
 hand. The work is slow, and a manual check is easy to get wrong.
 
-## What we are building
+## What this is
 
 A fine-tuned Qwen3 4B model that takes a coatings formulation and
 returns a pass/fail result for each jurisdiction — California, EU,
@@ -34,7 +34,7 @@ four markets, and it shows the math instead of just a verdict.
 
 ## Status
 
-**COMING SOON** — In development. Expected Q1 2027.
+In development. Expected Q1 2027.
 
 ## Technical details
 

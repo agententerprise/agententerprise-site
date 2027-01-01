@@ -20,14 +20,14 @@ Chemicals) compliance means identifying every substance in a product
 and mapping it to the right regulatory identifiers: EC numbers, CAS
 numbers, SVHC listings, authorisation entries, restrictions.
 
-Most teams do this by hand. A compliance officer opens a spreadsheet,
-types a chemical name into a database, copies the result, and repeats
-it 500 times. Across 50 product formulations that is a week of
-copy-paste. It is also error-prone. "Acetone" is easy. "Ammonium
-selenite" or "Cadmium chloride rubidium" needs cross-checking, and a
-wrong number is a compliance gap.
+Most teams do this by hand. A compliance officer opens a
+spreadsheet, types a chemical name into a database, copies the
+result, and repeats it 500 times. Across 50 product formulations
+that is a week of copy-paste. It is also error-prone. "Acetone" is
+easy. "Ammonium selenite" or "Cadmium chloride rubidium" needs
+cross-checking, and a wrong number is a compliance gap.
 
-## What we built
+## What this is
 
 A fine-tuned 4B model that takes a chemical name and returns the EC
 number, CAS number, and a confidence score, in under a second. It
@@ -72,7 +72,7 @@ spreadsheet.
 
 ## Where it fits
 
-REACH compliance is where we started. The same approach applies to
+REACH compliance is where this started. The same approach applies to
 VOC limits, ingredient restrictions, customer entity resolution, and
 invoice extraction: any workflow where the task is well defined, the
 data is structured, and the volume is high.

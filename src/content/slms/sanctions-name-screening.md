@@ -16,8 +16,7 @@ started: 2026-12-31
 
 ## Planned
 
-This model is planned, not built. Nothing on this page is a
-measurement yet.
+This model is planned, not built.
 
 ## What it will do
 
@@ -30,8 +29,8 @@ Built on an open-weight model, planned to run on-prem.
 ## Why an SLM fits
 
 Name matching is a language understanding task: the model learns
-what "the same person, written differently" means in context, so
-it generalizes to new list entries instead of memorizing names.
+what "the same person, written differently" means in context, so it
+generalizes to new list entries instead of memorizing names.
 
 ## Planned training data
 

@@ -12,46 +12,52 @@ category: Control plane & safety
 started: 2026-12-31
 ---
 
-Your applications need a local model over HTTPS. Opening the model port directly exposes an unauthenticated service to the internet. This design puts Nginx in front of it, checks the token and rate limit there, and keeps the model on localhost.
-
-Only this machine can reach the model server. Everything below protects that boundary.
+Your applications need a local model over HTTPS. Opening the model
+port directly exposes an unauthenticated service to the internet.
+This design puts Nginx in front of it, checks the token and rate
+limit there, and keeps the model on localhost. Only this machine can
+reach the model server. Everything below protects that boundary.
 
 ## TL;DR
 
 - One public port (443). The model server listens on localhost only.
-- Nginx checks a token and rate-limits *before* any request reaches the GPU.
-- One shared token, one GPU, one host. No databases, no auth service.
-- What it does **not** do: per-user identity, multi-host scaling, dashboards.
-  Those are later architectures, not features to bolt on.
+- Nginx checks a token and rate-limits before any request reaches
+  the GPU.
+- One shared token, one GPU, one host. No databases, no auth
+  service.
+- What it does not do: per-user identity, multi-host scaling,
+  dashboards. Those are later architectures, not features to bolt
+  on.
 
-## Why this shape
+## Why this design
 
 Teams want a private LLM their applications can call over HTTPS. The
-obvious move — open the model server's port to the internet — puts an
-unauthenticated, unencrypted, unthrottled service on the public network.
-The model server has no login, no encryption, and no way to slow an
-abuser down. Under attack it does not return errors. It eats the GPU.
+obvious move — open the model server's port to the internet — puts
+an unauthenticated, unencrypted, unthrottled service on the public
+network. The model server has no login, no encryption, and no way to
+slow an abuser down. Under attack it does not return errors. It eats
+the GPU.
 
-The other extreme — no public endpoint at all, a VPN for everyone — is
-safe but useless for anything that cannot join a VPN: CI runners,
+The other extreme — no public endpoint at all, a VPN for everyone —
+is safe but useless for anything that cannot join a VPN: CI runners,
 partner systems, scheduled jobs.
 
-So the design puts one guarded door in front of the model, and keeps the
-model itself behind it. Nginx is the door. The model never meets the
-internet.
+So the design puts one guarded door in front of the model, and keeps
+the model itself behind it. Nginx is the door. The model never meets
+the internet.
 
 ## Five rules
 
-1. **The model binds to localhost only.** A firewall rule backs this up.
-   If one control fails, the other still holds.
-2. **One door.** All public traffic enters through Nginx. Policy lives in
-   one place, where it can be checked and logged.
-3. **Check before the model.** Authentication happens at the door, not
-   inside. A bad request never touches the GPU.
+1. **The model binds to localhost only.** A firewall rule backs this
+   up. If one control fails, the other still holds.
+2. **One door.** All public traffic enters through Nginx. Policy
+   lives in one place, where it can be checked and logged.
+3. **Check before the model.** Authentication happens at the door,
+   not inside. A bad request never touches the GPU.
 4. **Fail closed.** A missing token file or a bad config means no
    service. Never a service without checks.
-5. **Boring tools.** Nginx and `llama.cpp` are old and well understood.
-   No custom code in the request path.
+5. **Boring tools.** Nginx and `llama.cpp` are old and well
+   understood. No custom code in the request path.
 
 ## Architecture
 
@@ -66,55 +72,58 @@ internet.
 
 ### How a request travels
 
-1. The client sends a request over HTTPS, with a token in the header.
+1. The client sends a request over HTTPS, with a token in the
+   header.
 2. Nginx decrypts it and checks the token. Wrong token: `401`. The
    request stops here.
-3. The rate limiter admits or refuses (`429`) based on the client's IP.
-4. Admitted requests go to the model on localhost. Responses stream back
-   as they are generated, not buffered.
+3. The rate limiter admits or refuses (`429`) based on the client's
+   IP.
+4. Admitted requests go to the model on localhost. Responses stream
+   back as they are generated, not buffered.
 
 ### Why a gateway in front of the model?
 
-A firewall can say *who may connect*. It cannot say *whether they are
-authorized*, and it cannot slow anyone down. The gateway does all three.
-The firewall is only a backstop.
+A firewall can say who may connect. It cannot say whether they are
+authorized, and it cannot slow anyone down. The gateway does all
+three. The firewall is only a backstop.
 
 ### Why localhost only?
 
-Because it is cheap insurance. If a deploy script ever binds the model
-to all interfaces, the firewall still blocks it. If a firewall rule is
-ever loosened, the bind still protects the model. Either control alone
-is one mistake from exposure. Together they are two.
+Because it is cheap insurance. If a deploy script ever binds the
+model to all interfaces, the firewall still blocks it. If a firewall
+rule is ever loosened, the bind still protects the model. Either
+control alone is one mistake from exposure. Together they are two.
 
 ### Why TLS at the door, plain HTTP inside?
 
-The link inside the machine never leaves the machine. Encrypting it buys
-nothing. Terminating once at the door also means the model server needs
-no certificates at all.
+The link inside the machine never leaves the machine. Encrypting it
+buys nothing. Terminating once at the door also means the model
+server needs no certificates at all.
 
 ### Why one shared token?
 
 For a small team it is the cheapest thing that still counts as
-authentication. The cost is real: no per-user identity, no revocation
-for one person, no per-user limits. Rotating the token is a team-wide
-event. Accept that for now. When it hurts, replace the token check with
-an `auth_request` call to a small auth service — still no gateway
-framework, still no custom code in the hot path.
+authentication. The cost is real: no per-user identity, no
+revocation for one person, no per-user limits. Rotating the token is
+a team-wide event. Accept that for now. When it hurts, replace the
+token check with an `auth_request` call to a small auth service —
+still no gateway framework, still no custom code in the hot path.
 
 ### Why rate-limit by IP?
 
 The scarce thing is GPU time, not bandwidth. A limit tuned to real
-traffic stops one runaway client from taking the whole GPU. The cost:
-behind a company NAT, one shared IP shares one budget. Raise the limit
-or move to per-token limits when that bites.
+traffic stops one runaway client from taking the whole GPU. The
+cost: behind a company NAT, one shared IP shares one budget. Raise
+the limit or move to per-token limits when that bites.
 
 ### Why no custom gateway code?
 
 Every line of custom code in the hot path is a place an auth bug can
-live. Nginx `if` checks are famously fragile, so this design keeps the
-check to one comparison, in one block, and proves it with a `401` test
-in the appendix. If that check ever needs to grow, the answer is a
-separate auth service behind `auth_request` — not a framework.
+live. Nginx `if` checks are famously fragile, so this design keeps
+the check to one comparison, in one block, and proves it with a
+`401` test in the appendix. If that check ever needs to grow, the
+answer is a separate auth service behind `auth_request` — not a
+framework.
 
 ## What this gives up
 
@@ -143,20 +152,22 @@ separate auth service behind `auth_request` — not a framework.
 
 Each step replaces one choice. None of them break the main idea.
 
-1. **Per-user identity.** Replace the shared token with `auth_request`
-   to a small auth service. Add per-token rate limits.
-2. **More than one host.** A second gateway behind a load balancer, or
-   one gateway routing to several hosts. Localhost-only still holds on
-   each host.
+1. **Per-user identity.** Replace the shared token with
+   `auth_request` to a small auth service. Add per-token rate
+   limits.
+2. **More than one host.** A second gateway behind a load balancer,
+   or one gateway routing to several hosts. Localhost-only still
+   holds on each host.
 3. **Visibility.** Structured access logs first, then a metrics
-   endpoint on the gateway. Still no custom code in the request path.
-4. **Private only.** Replace the public gateway with a WireGuard tunnel.
-   The model setup does not change. The door disappears.
+   endpoint on the gateway. Still no custom code in the request
+   path.
+4. **Private only.** Replace the public gateway with a WireGuard
+   tunnel. The model setup does not change. The door disappears.
 
 ## Appendix: reference implementation
 
-The configuration below implements the choices above. It is a reference,
-not the architecture.
+The configuration below implements the choices above. It is a
+reference, not the architecture.
 
 ### Host prerequisites
 
@@ -251,5 +262,5 @@ curl https://llm.example.com/v1/chat/completions \
   -d '{"model": "Qwen3-4B-Instruct-2507-Q4_K_M", "messages": [{"role": "user", "content": "Hello"}]}'
 ```
 
-If the first command returns anything other than 401, the design is not
-in effect. Stop and fix it before inviting anyone in.
+If the first command returns anything other than 401, the design is
+not in effect. Stop and fix it before inviting anyone in.

@@ -15,23 +15,21 @@ started: 2026-12-31
 
 ## Planned
 
-This model is planned, not built. Nothing on this page is a
-measurement yet.
+This model is planned, not built.
 
 ## What it will do
 
-Given a free-text clinical description — "patient experienced
-nausea and vomiting" — the model returns the corresponding MedDRA
-terms ("Nausea", "Vomiting").
+Given a free-text clinical description — "patient experienced nausea
+and vomiting" — the model returns the corresponding MedDRA terms
+("Nausea", "Vomiting").
 
 Built on an open-weight model, planned to run on-prem.
 
 ## Why an SLM fits
 
-The mapping is based on meaning: clinical words *mean* the MedDRA
+The mapping is based on meaning: clinical words mean the MedDRA
 terms. The model learns the relationship between clinical language
-and medical terminology, which generalizes to unseen adverse
-events.
+and medical terminology, which generalizes to unseen adverse events.
 
 ## Planned training data
 

@@ -15,13 +15,12 @@ started: 2026-12-31
 
 ## Planned
 
-This model is planned, not built. Nothing on this page is a
-measurement yet.
+This model is planned, not built.
 
 ## What it will do
 
-Given contract text, the model returns the clause types present
-and where they appear — indemnification, limitation of liability,
+Given contract text, the model returns the clause types present and
+where they appear — indemnification, limitation of liability,
 termination rights, and similar.
 
 Built on an open-weight model, planned to run on-prem.
@@ -29,8 +28,8 @@ Built on an open-weight model, planned to run on-prem.
 ## Why an SLM fits
 
 Legal language has consistent patterns across contracts. The model
-learns what clause language looks like, which generalizes to
-unseen contracts.
+learns what clause language looks like, which generalizes to unseen
+contracts.
 
 ## Planned training data
 

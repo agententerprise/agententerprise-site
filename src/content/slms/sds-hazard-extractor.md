@@ -16,8 +16,8 @@ started: 2026-12-31
 
 ## What it does
 
-Given the hazard section (Section 2) of a Safety Data Sheet, the model
-returns structured JSON:
+Given the hazard section (Section 2) of a Safety Data Sheet, the
+model returns structured JSON:
 
 ```
 Input:  Section 2 text of an SDS page
@@ -29,21 +29,22 @@ Output: {
 }
 ```
 
-It is an extraction model, not a chatbot. It maps text that is already
-on the page to the GHS code system — signal word, hazard statements,
-precautionary statements, and the substance identity.
+It is an extraction model, not a chatbot. It maps text that is
+already on the page to the GHS code system — signal word, hazard
+statements, precautionary statements, and the substance identity.
 
 ## How it fits together
 
 The production path is a hybrid, not the model alone:
 
-1. **Model** — reads Section 2 and predicts the signal word, H-codes,
-   and P-codes.
-2. **Regex** — recovers CAS numbers from Section 3 (identification).
-   The model is unreliable at writing CAS digits exactly, so a
-   deterministic rule does that one job instead.
+1. **Model** — reads Section 2 and predicts the signal word,
+   H-codes, and P-codes.
+2. **Regex** — recovers CAS numbers from Section 3
+   (identification). The model is unreliable at writing CAS digits
+   exactly, so a deterministic rule does that one job instead.
 3. **Validation** — every code is checked against the GHS ranges
-   (H200–H599, P100–P503, signal word is "Danger", "Warning", or none).
+   (H200–H599, P100–P503, signal word is "Danger", "Warning", or
+   none).
 
 ## Performance
 
@@ -58,9 +59,9 @@ Measured on a held-out set of 20 SDS documents, hybrid pipeline:
 | Throughput | ~118 tokens/s (hybrid), ~131 tokens/s (pure model) |
 | Size | 2.4 GB, Q4_K_M (5.12 bits per weight) |
 
-The P-code score is honestly below target. Rare codes and combined
-codes (e.g. `P305+P351+P338`) are still the weak point. The H-code
-score crossed the 0.85 bar in the v2 retrain; P-codes did not.
+The P-code score is below target. Rare codes and combined codes
+(e.g. `P305+P351+P338`) are the weak point. The H-code score
+crossed the 0.85 bar in the v2 retrain; P-codes did not.
 
 ## How it was built
 

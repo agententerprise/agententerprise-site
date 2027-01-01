@@ -16,25 +16,25 @@ draft: true
 
 ## The problem
 
-Every vendor formats invoices differently. One model for all invoices
-is never right for any specific layout. Rule-based extractors break
-when a layout changes.
+Every vendor formats invoices differently. One model for all
+invoices is never right for any specific layout. Rule-based
+extractors break when a layout changes.
 
-## What we are building
+## What this is
 
 A vision model (Qwen2.5-VL 3B) that analyzes an invoice layout,
 identifies the key fields (vendor, date, amount, line items), and
 writes a deterministic extractor for that layout. A reconciliation
-step checks the extracted data against the original invoice. When the
-layout changes, the model writes a new extractor.
+step checks the extracted data against the original invoice. When
+the layout changes, the model writes a new extractor.
 
-The extractor is code, not a black box. It is fast and repeatable, and
-it can be inspected and tested. The model writes the logic once; later
-invoices of the same layout run without inference.
+The extractor is code, not a black box. It is fast and repeatable,
+and it can be inspected and tested. The model writes the logic once;
+later invoices of the same layout run without inference.
 
 ## Status
 
-**COMING SOON** — In development. Expected Q3 2027.
+In development. Expected Q3 2027.
 
 ## How it works
 

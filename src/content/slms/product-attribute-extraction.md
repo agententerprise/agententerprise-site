@@ -15,8 +15,7 @@ started: 2026-12-31
 
 ## Planned
 
-This model is planned, not built. Nothing on this page is a
-measurement yet.
+This model is planned, not built.
 
 ## What it will do
 

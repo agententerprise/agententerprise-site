@@ -25,19 +25,19 @@ question.
 Providers must offer PCG protections to vulnerable customers. Missing
 a match means missing a compliance obligation.
 
-## What we are building
+## What this is
 
-A fine-tuned Qwen3 4B model that matches customers across the energy,
-water, and telecom registers in real time. It returns a confidence
-score for each match and handles name variants: misspellings,
-abbreviations, different formats.
+A fine-tuned Qwen3 4B model that matches customers across the
+energy, water, and telecom registers in real time. It returns a
+confidence score for each match and handles name variants:
+misspellings, abbreviations, different formats.
 
 The model runs on llama.cpp, fully on-prem. One model checks all
 three registers instead of three separate matching processes.
 
 ## Status
 
-**COMING SOON** — In development. Expected Q2 2027.
+In development. Expected Q2 2027.
 
 ## Technical details
 

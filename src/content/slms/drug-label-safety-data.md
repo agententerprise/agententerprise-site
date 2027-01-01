@@ -15,13 +15,12 @@ started: 2026-12-31
 
 ## Planned
 
-This model is planned, not built. Nothing on this page is a
-measurement yet.
+This model is planned, not built.
 
 ## What it will do
 
-Given a drug label, the model returns structured fields:
-warnings, contraindications, side effects, and dosage.
+Given a drug label, the model returns structured fields: warnings,
+contraindications, side effects, and dosage.
 
 Built on an open-weight model, planned to run on-prem.
 
