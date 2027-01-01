@@ -140,7 +140,7 @@ img { max-width: 100%; }
   display: grid; grid-template-columns: 3fr 2fr; gap: 0;
   padding: 64px 0 48px;
 }
-@media (max-width: 991px) { .hero-grid { display: flex; flex-direction: column; } .hero-grid > div:last-child { display: contents; } .hero-left { order: 0; } .hero-intro { order: 1; } .featured-card { order: 2; } }
+@media (max-width: 991px) { .hero-grid { display: flex; flex-direction: column; } .hero-grid > div:last-child { display: contents; } .hero-left { order: 0; } .hero-intro { order: 1; padding-top: 28px; border-top: var(--hairline); } .featured-card { order: 2; } }
 .hero-left { padding-right: 48px; border-right: var(--hairline); }
 @media (max-width: 991px) { .hero-left { border-right: none; padding-right: 0; } }
 .hero-lead { font-size: 18px; line-height: 1.55; max-width: 500px; }
