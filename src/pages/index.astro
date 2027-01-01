@@ -63,43 +63,4 @@ const featured = slms.find((s) => s.data.status === "LIVE") ?? slms[0];
     </div>
   </section>
 
-  <section class="section">
-    <div class="container">
-      <div class="section-rows">
-        <a class="section-row" href="/architectures">
-          <span class="mono" style="color: var(--positive-muted);">01 / Architectures</span>
-          <div>
-            <h3>Agentic architecture patterns</h3>
-            <p>How an agent connects to tools, data, and guardrails. Hardened gateways, multi-tenant systems, deterministic checks.</p>
-          </div>
-          <span class="section-count">{architectures.length} patterns →</span>
-        </a>
-        <a class="section-row" href="/slms">
-          <span class="mono" style="color: var(--positive-muted);">02 / SLMs</span>
-          <div>
-            <h3>Fine-tuned small language models</h3>
-            <p>Open-weight models tuned for one job at a time — the evidence behind the patterns. Running on 6GB GPUs, on your hardware.</p>
-          </div>
-          <span class="section-count">{slms.length} models →</span>
-        </a>
-        <a class="section-row" href="/proof-points">
-          <span class="mono" style="color: var(--positive-muted);">03 / Proof Points</span>
-          <div>
-            <h3>End-to-end solutions</h3>
-            <p>Real workflows, measured. Demos, results, and the code behind them.</p>
-          </div>
-          <span class="section-count">{proofPoints.length} solutions →</span>
-        </a>
-        <a class="section-row" href="/blog">
-          <span class="mono" style="color: var(--positive-muted);">04 / Blog</span>
-          <div>
-            <h3>Notes from the build</h3>
-            <p>Write-ups on the models, the extraction pipelines, and what broke along the way.</p>
-          </div>
-          <span class="section-count">Read →</span>
-        </a>
-      </div>
-    </div>
-  </section>
-
 </Layout>

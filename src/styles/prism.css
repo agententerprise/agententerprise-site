@@ -64,8 +64,11 @@ img { max-width: 100%; }
 }
 .wordmark { font-family: var(--font-mono); font-size: 16px; font-weight: 500; text-decoration: none; letter-spacing: -0.02em; }
 .nav-links { display: flex; gap: 32px; align-items: center; }
-.nav-link { font-family: var(--font-mono); font-size: 13px; text-decoration: none; padding: 4px 0; border-bottom: 2px solid transparent; }
-.nav-link:hover { border-bottom-color: var(--positive); }
+.nav-link { position: relative; overflow: hidden; isolation: isolate; font-family: var(--font-mono); font-size: 13px; color: var(--negative); background: var(--positive); border: 1px solid var(--positive); text-decoration: none; padding: 10px 16px; white-space: nowrap; transition: color 0.28s cubic-bezier(0.22, 1, 0.36, 1); }
+.nav-link::before { content: ""; position: absolute; inset: 0; background: var(--accent); transform: translateX(-101%); transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1); z-index: -1; }
+.nav-link:hover::before, .nav-link:focus-visible::before { transform: translateX(0); }
+.nav-link:hover, .nav-link:focus-visible { color: var(--positive-bold); }
+@media (prefers-reduced-motion: reduce) { .nav-link::before { transition: none; } }
 @media (max-width: 767px) {
   .prism-nav { flex-wrap: wrap; padding: 14px 0 12px; }
   .nav-links { order: 2; width: 100%; flex-wrap: wrap; gap: 10px 18px; }
@@ -140,7 +143,7 @@ img { max-width: 100%; }
 @media (max-width: 991px) { .hero-grid { display: flex; flex-direction: column; } .hero-grid > div:last-child { display: contents; } .hero-intro { order: -1; } .hero-left { order: 0; } .featured-card { order: 1; } }
 .hero-left { padding-right: 48px; border-right: var(--hairline); }
 @media (max-width: 991px) { .hero-left { border-right: none; padding-right: 0; } }
-.hero-lead { font-size: 20px; line-height: 1.5; max-width: 500px; }
+.hero-lead { font-size: 18px; line-height: 1.55; max-width: 500px; }
 
 .hero-stats {
   display: flex; align-items: stretch; gap: 24px; flex-wrap: wrap;
@@ -224,7 +227,8 @@ img { max-width: 100%; }
 .detail-content h2 { margin-top: 2.2em; padding-top: 1.2em; border-top: var(--hairline); }
 .detail-content h2:first-child { border-top: none; margin-top: 0; padding-top: 0; }
 .detail-content h3 { margin-top: 1.8em; }
-.detail-content ul, .detail-content ol { max-width: 65ch; line-height: 1.7; }
+.detail-content p { font-size: 18px; line-height: 1.55; }
+.detail-content ul, .detail-content ol { font-size: 18px; max-width: 65ch; line-height: 1.55; }
 .detail-content li { margin-bottom: 0.4em; }
 .detail-content code { font-family: var(--font-mono); font-size: 0.88em; background: var(--negative-muted); padding: 2px 6px; }
 .detail-content pre { background: var(--positive-bold); color: var(--negative); padding: 20px; overflow-x: auto; }
@@ -251,9 +255,9 @@ img { max-width: 100%; }
 
 .page-prose { max-width: 860px; margin-inline: auto; padding: 64px 24px 80px; }
 .page-prose h2 { margin-top: 2.2em; padding-top: 1.2em; border-top: var(--hairline); }
-.page-prose ul, .page-prose ol { line-height: 1.7; max-width: 65ch; }
-.page-prose > p { max-width: 65ch; line-height: 1.7; margin: 0 0 1.2em; }
-.page-prose section p { max-width: 65ch; line-height: 1.7; margin: 0 0 1.2em; }
+.page-prose ul, .page-prose ol { font-size: 18px; line-height: 1.55; max-width: 65ch; }
+.page-prose > p { font-size: 18px; max-width: 65ch; line-height: 1.55; margin: 0 0 1.2em; }
+.page-prose section p { font-size: 18px; max-width: 65ch; line-height: 1.55; margin: 0 0 1.2em; }
 .about-work h3 { font-family: var(--font-mono); font-size: 13px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--positive-muted); margin: 1.8em 0 0.5em; }
 .about-work ul { margin: 0; padding-left: 1.2em; }
 .about-work ul li { margin-bottom: 0.35em; }
@@ -269,7 +273,7 @@ img { max-width: 100%; }
 .callout strong { font-family: var(--font-mono); font-size: 13px; text-transform: uppercase; letter-spacing: 0.06em; display: block; margin-bottom: 8px; }
 
 /* About page specifics */
-.about-author .author-bio { color: var(--positive-muted); white-space: pre-line; line-height: 1.7; }
+.about-author .author-bio { color: var(--positive-muted); white-space: pre-line; font-size: 18px; line-height: 1.55; }
 .author-socials { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 16px; }
 .social-link { font-family: var(--font-mono); font-size: 13px; border: 1px solid var(--positive); padding: 6px 12px; text-decoration: none; }
 .social-link:hover { background: var(--positive); color: var(--negative); }
